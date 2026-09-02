@@ -2,8 +2,6 @@ import 'dotenv/config';
 import express from 'express';
 
 import matchRoute from './routes/match.js';
-import { startKickoffWorker } from './workers/kickoffWorker.js';
-import { startLiveWorker } from './workers/liveWorker.js';
 
 const app = express();
 
@@ -18,17 +16,11 @@ app.get('/', (_, res) => {
     res.send('✅ Server alive');
 });
 
-// match details
+// FotMob matches for today
 app.use('/match', matchRoute);
 
-
 const PORT = process.env.PORT || 8080;
+
 app.listen(PORT, () => {
-
-    console.log(`🚀 Running on ${PORT}`);
-
-    startLiveWorker().catch(console.error);
-
-    startKickoffWorker().catch(console.error);
-
+    console.log(`🚀 Running on port ${PORT}`);
 });

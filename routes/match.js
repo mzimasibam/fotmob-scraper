@@ -21,13 +21,12 @@ router.get('/', async (req, res) => {
 
     } catch (err) {
 
-        console.error(err);
+        console.error('❌ Match error:', err);
 
         return res.status(500).json({
             error: err.message,
         });
     }
-
 });
 
 export default router;
