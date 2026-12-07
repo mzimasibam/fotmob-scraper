@@ -19,7 +19,7 @@ app.get('/', (_, res) => {
     res.send('✅ Server alive');
 });
 
-app.use('/test-fotmob-page', fotmobMatchPageRoute);
+app.use('/match', fotmobMatchPageRoute);
 app.use('/team', fotmobTeamRoute);
 app.use('/matches', fotmobMatchesRoute);
 
