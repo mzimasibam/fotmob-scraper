@@ -1,10 +1,10 @@
+
 import express from 'express';
 import { fetchMatch } from '../services/fotmob.js';
 
 const router = express.Router();
 
 router.get('/', async (req, res) => {
-
     const { matchId } = req.query;
 
     if (!matchId) {
@@ -14,16 +14,15 @@ router.get('/', async (req, res) => {
     }
 
     try {
+        const match = await fetchMatch(String(matchId));
 
-        const match = await fetchMatch(matchId);
-
+        // Return the complete FotMob response directly.
         return res.json(match);
 
     } catch (err) {
-
         console.error('❌ Match error:', err);
 
-        return res.status(500).json({
+        return res.status(502).json({
             error: err.message,
         });
     }

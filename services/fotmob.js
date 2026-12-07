@@ -1,10 +1,7 @@
-import { gotScraping } from 'got-scraping';
-import { CookieJar } from 'tough-cookie';
 
-const jar = new CookieJar();
+import { gotScraping } from 'got-scraping';
 
 const client = gotScraping.extend({
-    cookieJar: jar,
     throwHttpErrors: false,
     http2: false,
     dnsLookupIpVersion: 4,
@@ -16,26 +13,58 @@ const client = gotScraping.extend({
     },
     headers: {
         'accept-language': 'en-US,en;q=0.9',
-        'user-agent':
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36',
+        accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
     },
 });
 
 export async function fetchMatch(matchId) {
-
-    const url =
-        `https://www.fotmob.com/api/data/matchDetails?matchId=${matchId}`;
-
-    console.log('🌍 FETCHING:', url);
-
-    const response = await client.get(url);
-
-    console.log('STATUS:', response.statusCode);
-
-    if (response.statusCode !== 200) {
-        console.log(response.body);
-        throw new Error(`HTTP ${response.statusCode}`);
+    if (!/^\d+$/.test(String(matchId))) {
+        throw new Error('Invalid match ID');
     }
 
-    return JSON.parse(response.body);
+    const url = `https://www.fotmob.com/match/${matchId}`;
+
+    console.log('🌍 FETCHING FOTMOB PAGE:', url);
+
+    const response = await client.get(url, {
+        followRedirect: true,
+    });
+
+    console.log('FOTMOB STATUS:', response.statusCode);
+
+    if (response.statusCode !== 200) {
+        throw new Error(`FotMob returned HTTP ${response.statusCode}`);
+    }
+
+    const html = response.body;
+
+    const match = html.match(
+        /<script[^>]*id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i
+    );
+
+    if (!match) {
+        throw new Error('FotMob NEXT_DATA not found');
+    }
+
+    let nextData;
+
+    try {
+        nextData = JSON.parse(match[1]);
+    } catch {
+        throw new Error('Could not parse FotMob NEXT_DATA');
+    }
+
+    const pageProps = nextData?.props?.pageProps;
+
+    if (!pageProps) {
+        throw new Error('FotMob pageProps missing');
+    }
+
+    console.log('✅ FOTMOB MATCH DATA EXTRACTED');
+    console.log('MATCH ID:', matchId);
+    console.log('AVAILABLE FIELDS:', Object.keys(pageProps));
+
+    // Return the complete original pageProps object.
+    // No filtering, renaming, or restructuring.
+    return pageProps;
 }
