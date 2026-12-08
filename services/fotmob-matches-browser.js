@@ -11,14 +11,26 @@ function getMatchesDate(response) {
     }
 }
 
-function isMatchesResponse(response, date) {
-    const url = new URL(response.url());
+function isMatchesRequest(response) {
+    try {
+        return new URL(response.url()).pathname === '/api/data/matches';
+    } catch {
+        return false;
+    }
+}
 
-    return (
-        url.pathname === '/api/data/matches' &&
-        url.searchParams.get('date') === date &&
-        response.status() === 200
-    );
+function isMatchesResponse(response, date) {
+    try {
+        const url = new URL(response.url());
+
+        return (
+            url.pathname === '/api/data/matches' &&
+            url.searchParams.get('date') === date &&
+            response.status() === 200
+        );
+    } catch {
+        return false;
+    }
 }
 
 async function readMatchesResponse(response) {
@@ -55,6 +67,9 @@ export async function fetchFotMobMatches({
     let browser;
 
     try {
+        console.log('\n⚽ FETCHING FOTMOB MATCHES');
+        console.log('📅 Requested date:', date);
+
         browser = await puppeteer.launch({
             headless: true,
             args: [
@@ -68,27 +83,6 @@ export async function fetchFotMobMatches({
         await page.setViewport({
             width: 1366,
             height: 900,
-        });
-
-        // Listen to native FotMob matches requests.
-        page.on('request', request => {
-            if (request.url().includes('/api/data/matches')) {
-                console.log('\n🌐 FOTMOB REQUEST:', {
-                    url: request.url(),
-                    method: request.method(),
-                    hasXMas: Boolean(request.headers()['x-mas']),
-                });
-            }
-        });
-
-        page.on('response', response => {
-            if (response.url().includes('/api/data/matches')) {
-                console.log('\n📥 FOTMOB RESPONSE:', {
-                    date: getMatchesDate(response),
-                    status: response.status(),
-                    url: response.url(),
-                });
-            }
         });
 
         // Browser JavaScript console.
@@ -109,43 +103,50 @@ export async function fetchFotMobMatches({
             });
         });
 
-        // HTTP error responses from FotMob.
+        // Log native FotMob matches requests.
         page.on('request', request => {
-            request.on('response', response => {
-                if (response.status() >= 400) {
-                    console.log('⚠️ HTTP ERROR:', {
-                        url: request.url(),
-                        status: response.status(),
-                    });
-                }
-            });
+            if (isMatchesRequest(request)) {
+                console.log('\n🌐 FOTMOB REQUEST:', {
+                    url: request.url(),
+                    method: request.method(),
+                    hasXMas: Boolean(
+                        request.headers()['x-mas']
+                    ),
+                });
+            }
         });
 
+        // Log responses and HTTP errors.
+        page.on('response', response => {
+            const url = response.url();
 
+            if (isMatchesRequest(response)) {
+                console.log('\n📥 FOTMOB RESPONSE:', {
+                    date: getMatchesDate(response),
+                    status: response.status(),
+                    url,
+                });
+            }
 
-        page.on('console', message => {
-            console.log('🌐 BROWSER:', message.text());
+            if (response.status() >= 400) {
+                console.log('⚠️ HTTP ERROR:', {
+                    url,
+                    status: response.status(),
+                });
+            }
         });
-
-        page.on('pageerror', error => {
-            console.log('❌ BROWSER ERROR:', error.message);
-        });
-
-        page.on('requestfailed', request => {
-            console.log('❌ REQUEST FAILED:', {
-                url: request.url(),
-                error: request.failure()?.errorText,
-            });
-        });
-
-        // Capture the initial native matches response.
-        const initialResponsePromise = page.waitForResponse(
-            response =>
-                response.url().includes('/api/data/matches'),
-            { timeout: 30000 }
-        );
 
         console.log('\n🌍 OPENING FOTMOB');
+
+        // Listen for the initial successful native matches response.
+        const initialResponsePromise = page.waitForResponse(
+            response =>
+                isMatchesResponse(
+                    response,
+                    getMatchesDate(response)
+                ),
+            { timeout: 60000 }
+        );
 
         await page.goto(FOTMOB_HOME, {
             waitUntil: 'domcontentloaded',
@@ -154,11 +155,13 @@ export async function fetchFotMobMatches({
 
         console.log('✅ FOTMOB PAGE LOADED');
 
-        const initialResponse = await initialResponsePromise;
+        let initialResponse;
 
-        if (initialResponse.status() !== 200) {
+        try {
+            initialResponse = await initialResponsePromise;
+        } catch (error) {
             throw new Error(
-                `Initial FotMob matches request returned HTTP ${initialResponse.status()}`
+                `FotMob did not produce a successful initial matches response: ${error.message}`
             );
         }
 
@@ -168,7 +171,7 @@ export async function fetchFotMobMatches({
         console.log('\n📅 INITIAL DATE:', loadedDate);
         console.log('📅 REQUESTED DATE:', date);
 
-        // If FotMob loaded another date, use its own date navigation.
+        // Navigate using FotMob's own frontend if dates differ.
         if (loadedDate !== date) {
             console.log('\n➡️ NAVIGATING TO REQUESTED DATE');
 
@@ -197,11 +200,10 @@ export async function fetchFotMobMatches({
                 );
             }
 
-            // Start listening BEFORE clicking so we don't miss the response.
+            // Listen before clicking to avoid missing the response.
             const targetResponsePromise = page.waitForResponse(
-                response =>
-                    isMatchesResponse(response, date),
-                { timeout: 30000 }
+                response => isMatchesResponse(response, date),
+                { timeout: 60000 }
             );
 
             await targetLink.click();
@@ -209,24 +211,23 @@ export async function fetchFotMobMatches({
             console.log('🖱️ CLICKED:', targetHref);
 
             selectedResponse = await targetResponsePromise;
-
             loadedDate = getMatchesDate(selectedResponse);
         }
 
-        // Read the actual response returned by FotMob.
+        // Read the actual native FotMob response.
         const result = await readMatchesResponse(selectedResponse);
-
-        console.log('\n✅ MATCHES SUCCESSFULLY CAPTURED');
-        console.log('Requested date:', date);
-        console.log('Loaded date:', loadedDate);
-        console.log('Leagues:', result.totalLeagues);
-        console.log('Matches:', result.totalMatches);
 
         if (loadedDate !== date) {
             throw new Error(
                 `Date mismatch: requested ${date}, loaded ${loadedDate}`
             );
         }
+
+        console.log('\n✅ MATCHES SUCCESSFULLY CAPTURED');
+        console.log('Requested date:', date);
+        console.log('Loaded date:', loadedDate);
+        console.log('Leagues:', result.totalLeagues);
+        console.log('Matches:', result.totalMatches);
 
         return {
             success: true,
@@ -238,6 +239,10 @@ export async function fetchFotMobMatches({
             totalLeagues: result.totalLeagues,
             totalMatches: result.totalMatches,
         };
+
+    } catch (error) {
+        console.error('\n❌ MATCHES ERROR:', error.message);
+        throw error;
 
     } finally {
         if (browser) {
