@@ -3,8 +3,17 @@ import puppeteer from 'puppeteer';
 
 const FOTMOB_HOME = 'https://www.fotmob.com/';
 
-// Reuse Chromium between requests.
+const CACHE_TTL = 55 * 1000;
+const RESPONSE_TIMEOUT = 60000;
+
 let browserPromise = null;
+let pagePromise = null;
+
+// Prevent concurrent requests from using the same page.
+let requestQueue = Promise.resolve();
+
+// Cache successful responses.
+const matchesCache = new Map();
 
 async function getBrowser() {
     if (!browserPromise) {
@@ -15,6 +24,17 @@ async function getBrowser() {
                 '--disable-setuid-sandbox',
                 '--disable-dev-shm-usage',
             ],
+        }).then(browser => {
+            console.log('🚀 Chromium started');
+
+            browser.on('disconnected', () => {
+                console.log('⚠️ Chromium disconnected');
+
+                browserPromise = null;
+                pagePromise = null;
+            });
+
+            return browser;
         }).catch(error => {
             browserPromise = null;
             throw error;
@@ -22,6 +42,74 @@ async function getBrowser() {
     }
 
     return browserPromise;
+}
+
+async function createPage() {
+    const browser = await getBrowser();
+    const page = await browser.newPage();
+
+    await page.setViewport({
+        width: 1280,
+        height: 800,
+    });
+
+    await page.setRequestInterception(true);
+
+    // Configure interception only once per page.
+    page.on('request', request => {
+        const type = request.resourceType();
+
+        if (
+            ['image', 'font', 'media', 'stylesheet'].includes(type)
+        ) {
+            request.abort().catch(() => { });
+            return;
+        }
+
+        request.continue().catch(() => { });
+    });
+
+    page.on('request', request => {
+        if (request.url().includes('/api/data/matches')) {
+            console.log('🌐 MATCH REQUEST:', {
+                hasXMas: Boolean(request.headers()['x-mas']),
+                url: request.url(),
+            });
+        }
+    });
+
+    page.on('response', response => {
+        if (response.url().includes('/api/data/matches')) {
+            console.log('📥 MATCH RESPONSE:', {
+                status: response.status(),
+                url: response.url(),
+            });
+        }
+    });
+
+    page.on('pageerror', error => {
+        console.log('❌ PAGE ERROR:', error.message);
+    });
+
+    return page;
+}
+
+async function getPage() {
+    if (!pagePromise) {
+        pagePromise = createPage().catch(error => {
+            pagePromise = null;
+            throw error;
+        });
+    }
+
+    const page = await pagePromise;
+
+    if (page.isClosed()) {
+        pagePromise = null;
+        return getPage();
+    }
+
+    return page;
 }
 
 function isMatchesResponse(response, date) {
@@ -58,132 +146,145 @@ async function readMatchesResponse(response) {
     };
 }
 
+function getCacheKey({
+    date,
+    timezone,
+    ccode3,
+    includeNextDayLateNight,
+}) {
+    return JSON.stringify({
+        date,
+        timezone,
+        ccode3,
+        includeNextDayLateNight,
+    });
+}
+
+async function fetchMatches({
+    date,
+    timezone,
+    ccode3,
+    includeNextDayLateNight,
+}) {
+    const startedAt = Date.now();
+
+    console.log('\n⚽ FETCHING FOTMOB MATCHES');
+    console.log('📅 DATE:', date);
+
+    const page = await getPage();
+
+    await page.emulateTimezone(timezone);
+
+    await page.setExtraHTTPHeaders({
+        'Accept-Language': 'en-ZA,en;q=0.9',
+    });
+
+    const targetUrl = new URL(FOTMOB_HOME);
+
+    targetUrl.searchParams.set('date', date);
+    targetUrl.searchParams.set('timezone', timezone);
+    targetUrl.searchParams.set('ccode3', ccode3);
+    targetUrl.searchParams.set(
+        'includeNextDayLateNight',
+        String(includeNextDayLateNight)
+    );
+
+    console.log('🌍 OPENING:', targetUrl.toString());
+
+    // Start listening before navigation.
+    const matchesPromise = page.waitForResponse(
+        response => isMatchesResponse(response, date),
+        { timeout: RESPONSE_TIMEOUT }
+    );
+
+    try {
+        await page.goto(targetUrl.toString(), {
+            waitUntil: 'domcontentloaded',
+            timeout: RESPONSE_TIMEOUT,
+        });
+    } catch (error) {
+        // Prevent an unhandled rejection if navigation fails.
+        matchesPromise.catch(() => { });
+        throw error;
+    }
+
+    console.log('✅ FOTMOB PAGE LOADED');
+
+    const matchesResponse = await matchesPromise;
+    const result = await readMatchesResponse(matchesResponse);
+
+    const elapsed = (
+        (Date.now() - startedAt) / 1000
+    ).toFixed(2);
+
+    console.log('\n✅ MATCHES CAPTURED');
+    console.log('🏆 LEAGUES:', result.totalLeagues);
+    console.log('⚽ MATCHES:', result.totalMatches);
+    console.log('⏱️ TOTAL TIME:', `${elapsed}s`);
+
+    return {
+        success: true,
+        requestedDate: date,
+        loadedDate: date,
+        timezone,
+        sourceUrl: matchesResponse.url(),
+        leagues: result.leagues,
+        totalLeagues: result.totalLeagues,
+        totalMatches: result.totalMatches,
+        elapsedSeconds: Number(elapsed),
+        cached: false,
+    };
+}
+
 export async function fetchFotMobMatches({
     date,
     timezone = 'Africa/Johannesburg',
     ccode3 = 'ZAF',
     includeNextDayLateNight = true,
 }) {
-    let page;
+    const options = {
+        date,
+        timezone,
+        ccode3,
+        includeNextDayLateNight,
+    };
 
-    const startedAt = Date.now();
+    // Serialize all requests using the shared browser page.
+    const currentRequest = requestQueue.then(async () => {
+        const cacheKey = getCacheKey(options);
+        const cached = matchesCache.get(cacheKey);
 
-    try {
-        console.log('\n⚽ FETCHING FOTMOB MATCHES');
-        console.log('📅 DATE:', date);
+        if (
+            cached &&
+            Date.now() - cached.timestamp < CACHE_TTL
+        ) {
+            console.log('⚡ MATCHES CACHE HIT:', date);
 
-        const browser = await getBrowser();
-
-        page = await browser.newPage();
-
-        await page.setViewport({
-            width: 1280,
-            height: 800,
-        });
-
-        await page.emulateTimezone(timezone);
-
-        await page.setExtraHTTPHeaders({
-            'Accept-Language': 'en-ZA,en;q=0.9',
-        });
-
-        // Block resources that are unnecessary for match data.
-        await page.setRequestInterception(true);
-
-        page.on('request', request => {
-            const type = request.resourceType();
-
-            if (
-                ['image', 'font', 'media', 'stylesheet'].includes(type)
-            ) {
-                request.abort().catch(() => { });
-                return;
-            }
-
-            request.continue().catch(() => { });
-        });
-
-        page.on('request', request => {
-            if (request.url().includes('/api/data/matches')) {
-                console.log('🌐 MATCH REQUEST:', {
-                    url: request.url(),
-                    hasXMas: Boolean(
-                        request.headers()['x-mas']
-                    ),
-                });
-            }
-        });
-
-        page.on('response', response => {
-            if (response.url().includes('/api/data/matches')) {
-                console.log('📥 MATCH RESPONSE:', {
-                    status: response.status(),
-                    url: response.url(),
-                });
-            }
-        });
-
-        page.on('pageerror', error => {
-            console.log('❌ PAGE ERROR:', error.message);
-        });
-
-        // Include ALL requested parameters in the initial URL.
-        const targetUrl = new URL(FOTMOB_HOME);
-
-        targetUrl.searchParams.set('date', date);
-        targetUrl.searchParams.set('timezone', timezone);
-        targetUrl.searchParams.set('ccode3', ccode3);
-        targetUrl.searchParams.set(
-            'includeNextDayLateNight',
-            String(includeNextDayLateNight)
-        );
-
-        console.log('🌍 OPENING:', targetUrl.toString());
-
-        // Register listener before navigation.
-        const matchesPromise = page.waitForResponse(
-            response => isMatchesResponse(response, date),
-            { timeout: 60000 }
-        );
-
-        await page.goto(targetUrl.toString(), {
-            waitUntil: 'domcontentloaded',
-            timeout: 60000,
-        });
-
-        console.log('✅ FOTMOB PAGE LOADED');
-
-        // Wait for the authenticated native response.
-        const matchesResponse = await matchesPromise;
-
-        const result = await readMatchesResponse(matchesResponse);
-
-        const elapsed = ((Date.now() - startedAt) / 1000).toFixed(2);
-
-        console.log('\n✅ MATCHES CAPTURED');
-        console.log('🏆 LEAGUES:', result.totalLeagues);
-        console.log('⚽ MATCHES:', result.totalMatches);
-        console.log('⏱️ TOTAL TIME:', `${elapsed}s`);
-
-        return {
-            success: true,
-            requestedDate: date,
-            loadedDate: date,
-            timezone,
-            sourceUrl: matchesResponse.url(),
-            leagues: result.leagues,
-            totalLeagues: result.totalLeagues,
-            totalMatches: result.totalMatches,
-            elapsedSeconds: Number(elapsed),
-        };
-
-    } catch (error) {
-        console.error('\n❌ FOTMOB ERROR:', error.message);
-        throw error;
-
-    } finally {
-        if (page && !page.isClosed()) {
-            await page.close().catch(() => { });
+            return {
+                ...cached.result,
+                elapsedSeconds: 0,
+                cached: true,
+            };
         }
-    }
+
+        const result = await fetchMatches(options);
+
+        matchesCache.set(cacheKey, {
+            timestamp: Date.now(),
+            result,
+        });
+
+        // Keep the cache small.
+        if (matchesCache.size > 5) {
+            const oldestKey = matchesCache.keys().next().value;
+            matchesCache.delete(oldestKey);
+        }
+
+        return result;
+    });
+
+    // Keep the queue usable even if one request fails.
+    requestQueue = currentRequest.catch(() => { });
+
+    return currentRequest;
 }
