@@ -72,27 +72,70 @@ export async function fetchFotMobMatches({
 
         // Listen to native FotMob matches requests.
         page.on('request', request => {
-            if (
-                request.url().includes('/api/data/matches')
-            ) {
+            if (request.url().includes('/api/data/matches')) {
                 console.log('\n🌐 FOTMOB REQUEST:', {
                     url: request.url(),
-                    hasXMas: Boolean(
-                        request.headers()['x-mas']
-                    ),
+                    method: request.method(),
+                    hasXMas: Boolean(request.headers()['x-mas']),
                 });
             }
         });
 
         page.on('response', response => {
-            if (
-                response.url().includes('/api/data/matches')
-            ) {
+            if (response.url().includes('/api/data/matches')) {
                 console.log('\n📥 FOTMOB RESPONSE:', {
                     date: getMatchesDate(response),
                     status: response.status(),
+                    url: response.url(),
                 });
             }
+        });
+
+        // Browser JavaScript console.
+        page.on('console', message => {
+            console.log('🌐 BROWSER:', message.text());
+        });
+
+        // JavaScript execution errors.
+        page.on('pageerror', error => {
+            console.log('❌ BROWSER ERROR:', error.message);
+        });
+
+        // Failed network requests.
+        page.on('requestfailed', request => {
+            console.log('❌ REQUEST FAILED:', {
+                url: request.url(),
+                error: request.failure()?.errorText,
+            });
+        });
+
+        // HTTP error responses from FotMob.
+        page.on('request', request => {
+            request.on('response', response => {
+                if (response.status() >= 400) {
+                    console.log('⚠️ HTTP ERROR:', {
+                        url: request.url(),
+                        status: response.status(),
+                    });
+                }
+            });
+        });
+
+
+
+        page.on('console', message => {
+            console.log('🌐 BROWSER:', message.text());
+        });
+
+        page.on('pageerror', error => {
+            console.log('❌ BROWSER ERROR:', error.message);
+        });
+
+        page.on('requestfailed', request => {
+            console.log('❌ REQUEST FAILED:', {
+                url: request.url(),
+                error: request.failure()?.errorText,
+            });
         });
 
         // Capture the initial native matches response.
