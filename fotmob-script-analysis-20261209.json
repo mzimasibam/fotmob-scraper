@@ -1,0 +1,489 @@
+{
+  "success": true,
+  "requestedDate": "20261209",
+  "timezone": "Africa/Johannesburg",
+  "sourceUrl": "https://www.fotmob.com/",
+  "page": "/",
+  "pagePropsKeys": [
+    "appFallback"
+  ],
+  "htmlLength": 317172,
+  "scriptCount": 40,
+  "scripts": [
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/polyfills-42372ed130431b0a.js",
+      "success": true,
+      "size": 112541,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/19138-c6b553f27c7e5883.js",
+      "success": true,
+      "size": 6902,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/36914-118a5ad4fb1c97e4.js",
+      "success": true,
+      "size": 11063,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/9601-e27c07671c367f74.js",
+      "success": true,
+      "size": 8745,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/67345-2dd81bf70b1b8f62.js",
+      "success": true,
+      "size": 7087,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/27234-3321546414a606a0.js",
+      "success": true,
+      "size": 7244,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/71313-2ec237e14e2b979e.js",
+      "success": true,
+      "size": 9593,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/60386-96ae95ec0a8571d1.js",
+      "success": true,
+      "size": 34003,
+      "references": [],
+      "contexts": [
+        "ct(()=>{if(t)return()=>{\"u\"<typeof document||document.querySelector(\"[data-vaul-drawer]\")||f()}},[t,f]),o.useEffect(()=>{!n&&r&&(e?(window.matchMedia(\"(display-mode: standalone)\").matches||c(),t||window.setTimeout(()=>{f()},500)):f())},[e,r,l,t,n,c,f]),{restorePositionSetting:f}}({isOpen:ee,modal:I,nested:null!=H&&H,hasBeenOpened:en,preventScrollRestoration:X,noBodyStyles:W});function ej(){return(window.innerWidth-26)/window.innerWidth}function eS(e,t){var n;let r=e,a=null==("
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/37673-6e1c9c1730f45e8a.js",
+      "success": true,
+      "size": 24092,
+      "references": [],
+      "contexts": [
+        "t(o):o}}var x=(e,t)=>\"function\"==typeof e?e(t):e,w=(n=0,()=>(++n).toString()),C=()=>{if(void 0===o&&\"u\">typeof window){let e=matchMedia(\"(prefers-reduced-motion: reduce)\");o=!e||e.matches}return o},M=\"default\",k=(e,t)=>{let{toastLimit:r}=e.settings;switch(t.type){case 0:return{...e,toasts:[t.toast,...e.toasts].slice(0,r)};case 1:return{...e,toasts:e.toasts.map(e=>e.id===t.toast.id?{...e,...t.toast}:e)};case 2:let{toast:n}=t;return k(e,{type:+!!e.toasts.find(e=>e.id===n.id),to"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/50655-3aaf6c5b34370606.js",
+      "success": true,
+      "size": 7416,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/13914-51eda652f09ecc82.js",
+      "success": true,
+      "size": 13663,
+      "references": [],
+      "contexts": [
+        "...c,children:e})}},51942:(t,e,a)=>{a.d(e,{e:()=>o,r:()=>r});let r=60,n=[\"/advent-calendar\",\"/host-predictor\",\"/lineup-builder\",\"/transfers\",\"/tv-guide\",\"/rumours\"],i=[{tab:\"news\",matches:t=>t.includes(\"/news\")},{tab:\"all-leagues\",matches:t=>t.includes(\"/all-leagues\")},{tab:\"transfers\",matches:(t,{showTransfers:e})=>e&&(t.startsWith(\"/transfers\")||t.startsWith(\"/rumours\"))},{tab:\"matches\",matches:t=>\"/\"===t},{tab:\"more\",matches:t=>n.some(e=>t===e||t.startsWith(`${e}/`))}],o=(",
+        "r:()=>r});let r=60,n=[\"/advent-calendar\",\"/host-predictor\",\"/lineup-builder\",\"/transfers\",\"/tv-guide\",\"/rumours\"],i=[{tab:\"news\",matches:t=>t.includes(\"/news\")},{tab:\"all-leagues\",matches:t=>t.includes(\"/all-leagues\")},{tab:\"transfers\",matches:(t,{showTransfers:e})=>e&&(t.startsWith(\"/transfers\")||t.startsWith(\"/rumours\"))},{tab:\"matches\",matches:t=>\"/\"===t},{tab:\"more\",matches:t=>n.some(e=>t===e||t.startsWith(`${e}/`))}],o=(t,e)=>i.find(a=>a.matches(t,e))?.tab??null},56732:(",
+        "r\",\"/lineup-builder\",\"/transfers\",\"/tv-guide\",\"/rumours\"],i=[{tab:\"news\",matches:t=>t.includes(\"/news\")},{tab:\"all-leagues\",matches:t=>t.includes(\"/all-leagues\")},{tab:\"transfers\",matches:(t,{showTransfers:e})=>e&&(t.startsWith(\"/transfers\")||t.startsWith(\"/rumours\"))},{tab:\"matches\",matches:t=>\"/\"===t},{tab:\"more\",matches:t=>n.some(e=>t===e||t.startsWith(`${e}/`))}],o=(t,e)=>i.find(a=>a.matches(t,e))?.tab??null},56732:(t,e,a)=>{a.d(e,{M:()=>r});let r=t=>({...t.CustomToastSty",
+        "/news\")},{tab:\"all-leagues\",matches:t=>t.includes(\"/all-leagues\")},{tab:\"transfers\",matches:(t,{showTransfers:e})=>e&&(t.startsWith(\"/transfers\")||t.startsWith(\"/rumours\"))},{tab:\"matches\",matches:t=>\"/\"===t},{tab:\"more\",matches:t=>n.some(e=>t===e||t.startsWith(`${e}/`))}],o=(t,e)=>i.find(a=>a.matches(t,e))?.tab??null},56732:(t,e,a)=>{a.d(e,{M:()=>r});let r=t=>({...t.CustomToastStyle,WebkitBackdropFilter:t.CustomToastStyle.backdropFilter,borderRadius:44,padding:\"16px 32px 16p",
+        "{tab:\"all-leagues\",matches:t=>t.includes(\"/all-leagues\")},{tab:\"transfers\",matches:(t,{showTransfers:e})=>e&&(t.startsWith(\"/transfers\")||t.startsWith(\"/rumours\"))},{tab:\"matches\",matches:t=>\"/\"===t},{tab:\"more\",matches:t=>n.some(e=>t===e||t.startsWith(`${e}/`))}],o=(t,e)=>i.find(a=>a.matches(t,e))?.tab??null},56732:(t,e,a)=>{a.d(e,{M:()=>r});let r=t=>({...t.CustomToastStyle,WebkitBackdropFilter:t.CustomToastStyle.backdropFilter,borderRadius:44,padding:\"16px 32px 16px 24px\",c",
+        "includes(\"/all-leagues\")},{tab:\"transfers\",matches:(t,{showTransfers:e})=>e&&(t.startsWith(\"/transfers\")||t.startsWith(\"/rumours\"))},{tab:\"matches\",matches:t=>\"/\"===t},{tab:\"more\",matches:t=>n.some(e=>t===e||t.startsWith(`${e}/`))}],o=(t,e)=>i.find(a=>a.matches(t,e))?.tab??null},56732:(t,e,a)=>{a.d(e,{M:()=>r});let r=t=>({...t.CustomToastStyle,WebkitBackdropFilter:t.CustomToastStyle.backdropFilter,borderRadius:44,padding:\"16px 32px 16px 24px\",color:t.GlobalColorScheme.Text.te",
+        "e&&(t.startsWith(\"/transfers\")||t.startsWith(\"/rumours\"))},{tab:\"matches\",matches:t=>\"/\"===t},{tab:\"more\",matches:t=>n.some(e=>t===e||t.startsWith(`${e}/`))}],o=(t,e)=>i.find(a=>a.matches(t,e))?.tab??null},56732:(t,e,a)=>{a.d(e,{M:()=>r});let r=t=>({...t.CustomToastStyle,WebkitBackdropFilter:t.CustomToastStyle.backdropFilter,borderRadius:44,padding:\"16px 32px 16px 24px\",color:t.GlobalColorScheme.Text.textDefault,fontSize:16,fontWeight:500,lineHeight:\"20px\",maxWidth:420})},758"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/81822.466c24738c424fc8.js",
+      "success": true,
+      "size": 13055,
+      "references": [],
+      "contexts": [
+        ",l.useRef)(t),(0,l.useLayoutEffect)(()=>{var e;let a,r,l=y.current;y.current=t;let i=k.current;if(l===t||!i?.offsetWidth||!window.matchMedia(o.HP.prefersReducedMotionNoPreference).matches)return;let n=(a=N.current,Array.from(a?.querySelectorAll(\"[data-indicator-anchor]\")??[]).find(e=>e.dataset.indicatorAnchor===l))?.getBoundingClientRect();if(!n)return;let s=(e=getComputedStyle(i).transform,(r=/^matrix\\((.+)\\)$/.exec(e)?.[1].split(\",\"))?{scaleX:Number(r[0]),translateX:Number(",
+        "Tab:(0,r.useCallback)(e=>{l(()=>e),s.current?.(e)},[])}}},96930:(e,t,a)=>{a.d(t,{I:()=>o,Q:()=>s});var r=a(54507),l=a(22945);let i=()=>window.matchMedia(l.HP.prefersReducedMotion).matches,n=e=>{let t=window.matchMedia(l.HP.prefersReducedMotion);return t.addEventListener(\"change\",e),()=>{t.removeEventListener(\"change\",e)}},o=()=>(0,r.useSyncExternalStore)(n,i,()=>!1),s=()=>i()?\"instant\":\"smooth\"}}]);"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/6991.5c4f611185069fbe.js",
+      "success": true,
+      "size": 73267,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/67116.58dc64606fb563c9.js",
+      "success": true,
+      "size": 31533,
+      "references": [],
+      "contexts": [
+        "\"use strict\";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[67116],{2236:(a,e,t)=>{t.r(e),t.d(e,{MatchesSvg:()=>i});var l=t(17790);t(54507);let i=({color:a})=>(0,l.Y)(\"svg\",{\"aria-hidden\":\"true\",xmlns:\"http://www.w3.org/2000/svg\",width:\"24\",height:\"24\",viewBox:\"0 0 24 24\",children:(0,l.FD)(\"g\",{id:\"matches_off\",fill:\"none\",transform:\"translate(-182 -183)\",children:[(0,l.Y)(\"path\",{id:\"Path_3068",
+        "l=t(17790);t(54507);let i=({color:a})=>(0,l.Y)(\"svg\",{\"aria-hidden\":\"true\",xmlns:\"http://www.w3.org/2000/svg\",width:\"24\",height:\"24\",viewBox:\"0 0 24 24\",children:(0,l.FD)(\"g\",{id:\"matches_off\",fill:\"none\",transform:\"translate(-182 -183)\",children:[(0,l.Y)(\"path\",{id:\"Path_3068\",fill:a,d:\"M21.691 3H2.309A2.309 2.309 0 0 0 0 5.309v13.382A2.309 2.309 0 0 0 2.309 21h19.382A2.309 2.309 0 0 0 24 18.691V5.309A2.309 2.309 0 0 0 21.691 3zM2 10.024h1.209v3.952H2zM11.247 19H2.309A.31.31"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/42482.1f5c20e3f48f7c11.js",
+      "success": true,
+      "size": 57341,
+      "references": [
+        "/api/data/allLeagues",
+        "/api/data/match-score"
+      ],
+      "contexts": [
+        "play:block;position:sticky;top:\",d.OU,\";padding:0 \",d.Mb.gap,\";}\"),k=({children:e})=>(0,o.Y)(\"aside\",{children:(0,o.Y)(y,{children:e})}),Y=[\"/aboutUs/\",\"/download\"],A=[\"/match/\",\"/matches/\",\"/transfers\",\"/rumours\"],S=(e,t)=>e.includes(\"/topnews/\")?\"left\"===t?p.Je.skyscraper_topnews_left:p.Je.skyscraper_topnews_right:\"left\"===t?p.Je.skyscraper_desktop:p.Je.skyscraper_desktop2,F=(0,s.A)(\"div\",{target:\"e7k77y21\",label:\"Content\"})(({withTopPadding:e})=>e&&`padding-top: ${d.Mb.gap",
+        "t_calendar\",\"Advent Calendar\")}),(0,o.Y)(er,{stage:r})]}):null},el=({t:e})=>(0,o.Y)(ee,{children:(0,o.FD)(\"ul\",{children:[(0,o.Y)(et,{children:(0,o.Y)(Z.Link,{href:\"/\",children:e(\"matches_tab_title\",\"Matches\")})}),(0,o.Y)(et,{children:(0,o.Y)(Z.Link,{href:\"/news\",children:e(\"news\",\"News\")})}),(0,o.Y)(en,{t:e}),(0,o.Y)(et,{children:(0,o.Y)(Z.Link,{href:\"/transfers\",children:e(\"transfer_center\",\"Transfer Center\")})}),(0,o.Y)(et,{children:(0,o.Y)(Z.Link,{href:\"/rumours\",children",
+        "Calendar\")}),(0,o.Y)(er,{stage:r})]}):null},el=({t:e})=>(0,o.Y)(ee,{children:(0,o.FD)(\"ul\",{children:[(0,o.Y)(et,{children:(0,o.Y)(Z.Link,{href:\"/\",children:e(\"matches_tab_title\",\"Matches\")})}),(0,o.Y)(et,{children:(0,o.Y)(Z.Link,{href:\"/news\",children:e(\"news\",\"News\")})}),(0,o.Y)(en,{t:e}),(0,o.Y)(et,{children:(0,o.Y)(Z.Link,{href:\"/transfers\",children:e(\"transfer_center\",\"Transfer Center\")})}),(0,o.Y)(et,{children:(0,o.Y)(Z.Link,{href:\"/rumours\",children:e(\"rumours\",\"Rumors",
+        ".useRef)(null),{loadAudioStream:l,cleanup:i}=(0,eJ.Y)(),d=(0,a.useCallback)(async()=>{n.current&&e&&await l(n.current,e)},[l,e]);return((0,a.useEffect)(()=>{n.current&&e&&d()},[e?.matchId,e?.selectedLanguage,JSON.stringify(e?.audioUrls)]),(0,a.useEffect)(()=>i,[i]),e)?(0,o.Y)(\"audio\",{ref:n,autoPlay:!0,muted:!t,onPlay:()=>r(!0),onPause:()=>r(!1),onEnded:()=>r(!1),style:{display:\"none\"}}):null};var eZ=r(10682),eK=r(72908),eX=r(91401),eQ=r(19380),e0=r(69485);let e1=(0,H.i7)(\"fr",
+        "gleAudioEnabled:n,stopStream:l,setIsPlaying:i}=(0,eq.p)(),[d,s]=(0,a.useState)(!1),[c,h]=(0,a.useState)(t),p=!(0,e$.g)((0,eO.c)());return((()=>{let e=(0,eq.p)(),t=e.currentStream?.matchId,{timezone:r,ccode3NoRegion:o}=(0,eE.L)(),n=(0,a.useEffectEvent)(t=>{let{home:r,away:o}=t;e.updateStreamData({homeTeam:{name:r.name,id:r.id},awayTeam:{name:o.name,id:o.id},homeScore:r.score,awayScore:o.score,matchStatus:t.status?.liveTime?.short})}),{data:l}=(0,eI.u)(t?(0,eR.jy)(\"/api/data/ma",
+        "Team:{name:o.name,id:o.id},homeScore:r.score,awayScore:o.score,matchStatus:t.status?.liveTime?.short})}),{data:l}=(0,eI.u)(t?(0,eR.jy)(\"/api/data/match-score\",{timezone:r,ccode3:o,matchId:String(t)}):null,eR.Tt,{refreshInterval:3e3});(0,a.useEffect)(()=>{l?.match&&t&&n(l.match)},[l,t])})(),t!==c&&(h(t),t&&s(!1)),t)?(0,o.FD)(o.FK,{children:[(0,o.Y)(eW,{stream:t,enabled:r,onPlayingChange:i}),(0,o.Y)(e8,{$isClosing:d,$mobileFooterVisible:p,$hasMatchStatus:!!t.matchStatus,childre",
+        "r,{children:(0,o.Y)(eQ.HeadphonesSvg,{width:20,height:20,fill:e.GlobalColorScheme.Text.textDefault})}),t.homeTeam&&t.awayTeam&&(0,o.FD)(e6,{children:[(0,o.FD)(e3,{href:(0,ez.xj)(t.matchId,t.homeTeam,t.awayTeam),\"aria-label\":\"View match details\",children:[(0,o.Y)(eV.TeamIcon,{id:t.homeTeam.id,width:24,height:24}),(0,o.Y)(e0.Dz,{matchId:t.matchId,children:(0,o.Y)(e7,{children:t.homeScore??\"-\"})})]}),(0,o.Y)(tt,{onClick:n,\"aria-label\":`Turn audio ${r?\"off\":\"on\"}`,title:`Turn aud",
+        "[(0,o.FD)(e3,{href:(0,ez.xj)(t.matchId,t.homeTeam,t.awayTeam),\"aria-label\":\"View match details\",children:[(0,o.Y)(eV.TeamIcon,{id:t.homeTeam.id,width:24,height:24}),(0,o.Y)(e0.Dz,{matchId:t.matchId,children:(0,o.Y)(e7,{children:t.homeScore??\"-\"})})]}),(0,o.Y)(tt,{onClick:n,\"aria-label\":`Turn audio ${r?\"off\":\"on\"}`,title:`Turn audio ${r?\"off\":\"on\"}`,$isPlaying:r,children:r?(0,o.Y)(eZ.AudioOnSVG,{}):(0,o.Y)(eK.AudioOffSVG,{})}),(0,o.FD)(e3,{href:(0,ez.xj)(t.matchId,t.homeTeam,t",
+        "e3,{href:(0,ez.xj)(t.matchId,t.homeTeam,t.awayTeam),\"aria-label\":\"View match details\",children:[(0,o.Y)(eV.TeamIcon,{id:t.homeTeam.id,width:24,height:24}),(0,o.Y)(e0.Dz,{matchId:t.matchId,children:(0,o.Y)(e7,{children:t.homeScore??\"-\"})})]}),(0,o.Y)(tt,{onClick:n,\"aria-label\":`Turn audio ${r?\"off\":\"on\"}`,title:`Turn audio ${r?\"off\":\"on\"}`,$isPlaying:r,children:r?(0,o.Y)(eZ.AudioOnSVG,{}):(0,o.Y)(eK.AudioOffSVG,{})}),(0,o.FD)(e3,{href:(0,ez.xj)(t.matchId,t.homeTeam,t.awayTeam)",
+        "label\":`Turn audio ${r?\"off\":\"on\"}`,title:`Turn audio ${r?\"off\":\"on\"}`,$isPlaying:r,children:r?(0,o.Y)(eZ.AudioOnSVG,{}):(0,o.Y)(eK.AudioOffSVG,{})}),(0,o.FD)(e3,{href:(0,ez.xj)(t.matchId,t.homeTeam,t.awayTeam),\"aria-label\":\"View match details\",children:[(0,o.Y)(e0.Dz,{matchId:t.matchId,children:(0,o.Y)(e7,{children:t.awayScore??\"-\"})}),(0,o.Y)(eV.TeamIcon,{id:t.awayTeam.id,width:24,height:24})]}),t.matchStatus&&(0,o.Y)(te,{children:t.matchStatus})]}),(0,o.Y)(to,{onClick:()=>",
+        "en:r?(0,o.Y)(eZ.AudioOnSVG,{}):(0,o.Y)(eK.AudioOffSVG,{})}),(0,o.FD)(e3,{href:(0,ez.xj)(t.matchId,t.homeTeam,t.awayTeam),\"aria-label\":\"View match details\",children:[(0,o.Y)(e0.Dz,{matchId:t.matchId,children:(0,o.Y)(e7,{children:t.awayScore??\"-\"})}),(0,o.Y)(eV.TeamIcon,{id:t.awayTeam.id,width:24,height:24})]}),t.matchStatus&&(0,o.Y)(te,{children:t.matchStatus})]}),(0,o.Y)(to,{onClick:()=>{s(!0),setTimeout(()=>{l()},300)},\"aria-label\":\"Close audio controller\",title:\"Close audio",
+        "Y)(eZ.AudioOnSVG,{}):(0,o.Y)(eK.AudioOffSVG,{})}),(0,o.FD)(e3,{href:(0,ez.xj)(t.matchId,t.homeTeam,t.awayTeam),\"aria-label\":\"View match details\",children:[(0,o.Y)(e0.Dz,{matchId:t.matchId,children:(0,o.Y)(e7,{children:t.awayScore??\"-\"})}),(0,o.Y)(eV.TeamIcon,{id:t.awayTeam.id,width:24,height:24})]}),t.matchStatus&&(0,o.Y)(te,{children:t.matchStatus})]}),(0,o.Y)(to,{onClick:()=>{s(!0),setTimeout(()=>{l()},300)},\"aria-label\":\"Close audio controller\",title:\"Close audio controlle",
+        "\",e),window.removeEventListener(\"hashchange\",e),rr.forEach(t=>eA().events.off(t,e))}),ra=()=>{let{pathname:e,hash:t}=window.location;return`${e}${t}`},rn=()=>null,rl=(e,{locales:t,matchId:r})=>{let o;if(!e)return re.Vn;let a=new URL(re.Vn),n=(o=((e,t)=>{let[r]=e.slice(1).split(/[/#]/);if(!t.includes(r))return e;let o=e.slice(r.length+1);return o.startsWith(\"/\")?o:`/${o}`})(e,t),r&&!o.includes(\"#\")?`${o}#${r}`:o);a.searchParams.set(\"deep_link_value\",n);let l=a.toString();retur",
+        "et{t:e}=(0,_.Bd)(),{locales:t}=(0,eH.Y)(),r=(0,t7.Z)(),{enabled:n,stage:l}=(0,b.iT)(\"web-header-use-app\"),i=(0,a.useSyncExternalStore)(ro,ra,rn);if(!n)return null;let d={locales:t,matchId:r},s=e=>{e.currentTarget.href=rl(ra(),d)};return(0,o.FD)(\"a\",{href:rl(i,d),rel:\"nofollow\",onPointerDown:s,onFocus:s,onClick:e=>{(0,rt.$s)(\"header_link_click\",\"get_the_app\"),s(e)},className:\"relative flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-primary px-2.5 text-xs font-medium whi",
+        ")]})})},rA=()=>{let{t:e}=(0,_.Bd)(),t=(0,b._P)(\"web-transfer-window\"),r=(0,eO.c)();return(0,e$.g)(r)?null:(0,o.Y)(rx,{children:(0,o.FD)(rv,{children:[(0,o.Y)(rk,{href:\"/\",label:e(\"matches_uppercase\",\"Matches\"),Icon:rg.MatchesSvg,isActive:\"matches\"===r}),(0,o.Y)(rk,{href:\"/all-leagues\",label:e(\"tab_title_tournaments\",\"Leagues\"),Icon:rf.LeaguesSvg,isActive:\"all-leagues\"===r}),(0,o.Y)(rk,{href:\"/news\",label:e(\"news\",\"News\"),Icon:rb.TrendingNewsSvg,isActive:\"news\"===r}),t&&(0,o.Y",
+        "t:e}=(0,_.Bd)(),t=(0,b._P)(\"web-transfer-window\"),r=(0,eO.c)();return(0,e$.g)(r)?null:(0,o.Y)(rx,{children:(0,o.FD)(rv,{children:[(0,o.Y)(rk,{href:\"/\",label:e(\"matches_uppercase\",\"Matches\"),Icon:rg.MatchesSvg,isActive:\"matches\"===r}),(0,o.Y)(rk,{href:\"/all-leagues\",label:e(\"tab_title_tournaments\",\"Leagues\"),Icon:rf.LeaguesSvg,isActive:\"all-leagues\"===r}),(0,o.Y)(rk,{href:\"/news\",label:e(\"news\",\"News\"),Icon:rb.TrendingNewsSvg,isActive:\"news\"===r}),t&&(0,o.Y)(rk,{href:\"/transfe",
+        "(0,b._P)(\"web-transfer-window\"),r=(0,eO.c)();return(0,e$.g)(r)?null:(0,o.Y)(rx,{children:(0,o.FD)(rv,{children:[(0,o.Y)(rk,{href:\"/\",label:e(\"matches_uppercase\",\"Matches\"),Icon:rg.MatchesSvg,isActive:\"matches\"===r}),(0,o.Y)(rk,{href:\"/all-leagues\",label:e(\"tab_title_tournaments\",\"Leagues\"),Icon:rf.LeaguesSvg,isActive:\"all-leagues\"===r}),(0,o.Y)(rk,{href:\"/news\",label:e(\"news\",\"News\"),Icon:rb.TrendingNewsSvg,isActive:\"news\"===r}),t&&(0,o.Y)(rk,{href:\"/transfers\",label:e(\"trans",
+        "r-window\"),r=(0,eO.c)();return(0,e$.g)(r)?null:(0,o.Y)(rx,{children:(0,o.FD)(rv,{children:[(0,o.Y)(rk,{href:\"/\",label:e(\"matches_uppercase\",\"Matches\"),Icon:rg.MatchesSvg,isActive:\"matches\"===r}),(0,o.Y)(rk,{href:\"/all-leagues\",label:e(\"tab_title_tournaments\",\"Leagues\"),Icon:rf.LeaguesSvg,isActive:\"all-leagues\"===r}),(0,o.Y)(rk,{href:\"/news\",label:e(\"news\",\"News\"),Icon:rb.TrendingNewsSvg,isActive:\"news\"===r}),t&&(0,o.Y)(rk,{href:\"/transfers\",label:e(\"transfers\",\"Transfers\"),Ic"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/16801-3e0a6a23812cc332.js",
+      "success": true,
+      "size": 14241,
+      "references": [],
+      "contexts": [
+        "guments: expected 1 or 2, received ${e.length}.`)}(e)))}};class W extends Error{constructor(e){let t;try{t=JSON.stringify(e)}catch(n){t=e}super(`Pattern matching error: no pattern matches value ${t}`),this.input=void 0,this.input=e}}let N={matched:!1,value:void 0};function K(e){return new A(e,N)}class A{constructor(e,t){this.input=void 0,this.state=void 0,this.input=e,this.state=t}with(...e){let t;if(this.state.matched)return this;let n=e[e.length-1],r=[e[0]];3===e.length&&\"f"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/1508-9b683690f9789bc1.js",
+      "success": true,
+      "size": 17119,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/61074-c26379e839b7cd96.js",
+      "success": true,
+      "size": 28578,
+      "references": [],
+      "contexts": [
+        "ngle_3181\",width:\"14.323\",height:\"2.176\",fill:t,\"data-name\":\"Rectangle 3181\",rx:\"1\",transform:\"rotate(-45 87.403 -92.076)\"})]})]})})}},26942:(C,l,t)=>{t.r(l),t.d(l,{NoSearchResultsMatches:()=>d});var i=t(17790),h=t(68916);t(54507);let e=(0,i.FD)(\"svg\",{xmlns:\"http://www.w3.org/2000/svg\",width:\"120\",height:\"76\",viewBox:\"0 0 120 76\",fill:\"none\",children:[(0,i.Y)(\"path\",{d:\"M0.866211 35.2402C1.21653 36.8273 1.57464 38.4222 1.91718 40.0093C3.87898 49.0471 5.92642 58.0614 7.7948 6"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/35117.73beafabdb3c82bf.js",
+      "success": true,
+      "size": 22800,
+      "references": [
+        "/api/data/matches"
+      ],
+      "contexts": [
+        "tus.finished&&(0,P.A)(t),n=(0,L.A)(new Date,E.fZ),{data:i}=(0,k.w)(n,3e3*!!a),r=a?((e,t,a)=>{if(!e)return null;let n=Number(t),i=Number(a),r=e.leagues?.find(e=>e.id===n);return r?.matches?.find(e=>e.id===i)})(i,e.leagueId,e.id):null;return{updatedMatch:r?{...e,homeTeamScore:r.home.score,awayTeamScore:r.away.score,status:r.status}:e}})(e),{id:s,parentLeagueId:u,leagueId:p,leagueName:h,status:f,homeTeamId:y,homeTeamName:v,homeTeamScore:x,awayTeamId:Y,awayTeamName:w,awayTeamScor",
+        "e:v,variant:\"full\"})]}),(0,n.FD)(K,{children:[(0,n.Y)(O,{children:(0,n.Y)(i.TeamIcon,{id:Y,width:16,height:16})}),(0,n.Y)(G,{teamId:Y,name:w,variant:\"full\"})]})]}),b?(0,n.Y)(I.Dz,{matchId:s,children:(0,n.FD)(U,{children:[(0,n.Y)(V,{children:x}),(0,n.Y)(V,{children:A})]})}):(0,n.Y)(U,{})]}),(0,n.Y)(T,{status:f})]})]})}),r&&(0,n.Y)(J,{suggestion:e,onKeyDown:l})]})};var ee=a(19130);let et=({suggestion:e,onClick:t,translationMapping:a,t:g,showRemoveButton:m})=>{let h=e=>{if(\"Arro",
+        ".primaryTeam?.teamId,teamName:e.primaryTeam?.teamName,score:0})},addVisitedReferee:e=>{e?.id&&a({id:e.id,type:n.y.REFEREE,name:e.name,score:0})},addVisitedMatch:e=>{if(e?.general?.matchId){let t;a((t=e.general.finished,{id:e.general.matchId,type:n.y.MATCH,matchDate:e.general.matchTimeUTC,parentLeagueId:e.general.parentLeagueId,leagueId:e.general.leagueId,leagueName:e.general.leagueName,homeTeamId:e.general.homeTeam.id,homeTeamName:e.general.homeTeam.name,homeTeamScore:t?e.hea",
+        ",score:0})},addVisitedReferee:e=>{e?.id&&a({id:e.id,type:n.y.REFEREE,name:e.name,score:0})},addVisitedMatch:e=>{if(e?.general?.matchId){let t;a((t=e.general.finished,{id:e.general.matchId,type:n.y.MATCH,matchDate:e.general.matchTimeUTC,parentLeagueId:e.general.parentLeagueId,leagueId:e.general.leagueId,leagueName:e.general.leagueName,homeTeamId:e.general.homeTeam.id,homeTeamName:e.general.homeTeam.name,homeTeamScore:t?e.header.teams[0].score:null,awayTeamId:e.general.awayTeam",
+        "s.YjP(),affiliet:s.YjP()}).optional()}),y=s.Ikc({ccode:s.YjP(),groupName:s.YjP().optional(),id:s.aig(),internalRank:s.aig(),isGroup:s.zMY().optional(),localRank:s.aig().optional(),matches:s.YOg(f),name:s.YjP(),parentLeagueId:s.aig().optional(),parentLeagueName:s.YjP().optional(),primaryId:s.aig(),simpleLeague:s.zMY(),isFollowed:s.zMY().optional(),nextDayGroupOrder:s.aig().nullish()}),v=s.Ikc({id:s.YjP(),text:s.YjP(),url:s.YjP().url().startsWith(\"https://\").nullish().catch(nul",
+        "YjP().optional(),countryCode:s.YjP().optional(),ccode3:s.YjP().optional(),date:s.YjP().optional(),includeNextDayLateNight:s.YjP().optional()});let Y=async e=>{let t=(0,n.jy)(\"/api/data/matches\",e),a=await (0,l.M)(t)??await (0,n.Tt)(t);return x.parse(a)},w=(e,t,a)=>{let{timezone:n,ccode3NoRegion:l}=(0,i.L)(),o=a?.includeNextDayLateNight,d=!!n,{data:s,error:c}=(0,r.u)(d?`matches:${e}:${n}:${l}${o?\":lateNight\":\"\"}`:null,async()=>{let t=await Y({date:e,timezone:n,ccode3:l,...o&&{",
+        "\",e),a=await (0,l.M)(t)??await (0,n.Tt)(t);return x.parse(a)},w=(e,t,a)=>{let{timezone:n,ccode3NoRegion:l}=(0,i.L)(),o=a?.includeNextDayLateNight,d=!!n,{data:s,error:c}=(0,r.u)(d?`matches:${e}:${n}:${l}${o?\":lateNight\":\"\"}`:null,async()=>{let t=await Y({date:e,timezone:n,ccode3:l,...o&&{includeNextDayLateNight:\"true\"}});if(!t)throw Error(\"Error fetching leagues\");return{...t,fetchedAt:Date.now()}},{refreshInterval:t});return{data:s,error:c}}},49592:(e,t,a)=>{a.d(t,{L:()=>p,S:",
+        "ase i.i.ALL:return!0;case i.i.TEAMS:return e.type===l.y.TEAM;case i.i.PLAYERS:return e.type===l.y.PLAYER||e.type===l.y.REFEREE;case i.i.LEAGUES:return e.type===l.y.LEAGUE;case i.i.MATCHES:return e.type===l.y.MATCH;default:return!1}})(t,e))||[];return a?.slice(0,[i.i.ALL,i.i.MATCHES].includes(e)?3:5)};a(54507);var d=a(12794),s=a(60909),c=a(60180),u=a(91878),p=a(39711);let g=async e=>{let t=`/api/data/search/trending?countryCode=${e}`;return(0,u.Tt)(t)};var m=a(64980),h=a(93529",
+        ".y.PLAYER||e.type===l.y.REFEREE;case i.i.LEAGUES:return e.type===l.y.LEAGUE;case i.i.MATCHES:return e.type===l.y.MATCH;default:return!1}})(t,e))||[];return a?.slice(0,[i.i.ALL,i.i.MATCHES].includes(e)?3:5)};a(54507);var d=a(12794),s=a(60909),c=a(60180),u=a(91878),p=a(39711);let g=async e=>{let t=`/api/data/search/trending?countryCode=${e}`;return(0,u.Tt)(t)};var m=a(64980),h=a(93529),f=a(43923),y=a(60766),v=a(22945),x=a(28054),Y=a(58684),w=a(32851),A=a(41276),b=a(19130),S=a(6"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/85897.5fcdcd4e46610c9d.js",
+      "success": true,
+      "size": 10986,
+      "references": [],
+      "contexts": [
+        ":e})=>e.GlobalColorScheme.Text.secondaryText,\";\"),f=({filter:e,search:t})=>{let{t:r}=(0,a.Bd)(),n=r(\"no_results_for_query\",`No results found for ${t}`,t),f=(e=>{switch(e){case d.i.MATCHES:return(0,l.Y)(s.NoSearchResultsMatches,{});case d.i.PLAYERS:return(0,l.Y)(o.NoSearchResultsPlayers,{});case d.i.TEAMS:return(0,l.Y)(c.NoSearchResultsTeams,{});case d.i.LEAGUES:return(0,l.Y)(i.NoSearchResultsLeagues,{});default:return(0,l.Y)(u.NoSearchResultsAll,{})}})(e);return(0,l.FD)(h,{ch",
+        "yText,\";\"),f=({filter:e,search:t})=>{let{t:r}=(0,a.Bd)(),n=r(\"no_results_for_query\",`No results found for ${t}`,t),f=(e=>{switch(e){case d.i.MATCHES:return(0,l.Y)(s.NoSearchResultsMatches,{});case d.i.PLAYERS:return(0,l.Y)(o.NoSearchResultsPlayers,{});case d.i.TEAMS:return(0,l.Y)(c.NoSearchResultsTeams,{});case d.i.LEAGUES:return(0,l.Y)(i.NoSearchResultsLeagues,{});default:return(0,l.Y)(u.NoSearchResultsAll,{})}})(e);return(0,l.FD)(h,{children:[(0,l.Y)(p,{children:f}),(0,l.Y)",
+        "r.d(t,{i:()=>l});let l={ALL:{key:\"all\",value:\"All\"},TEAMS:{key:\"teams\",value:\"Teams\"},LEAGUES:{key:\"tab_title_tournaments\",value:\"Leagues\"},PLAYERS:{key:\"players\",value:\"Players\"},MATCHES:{key:\"matches_tab_title\",value:\"Matches\"}}}}]);",
+        "});let l={ALL:{key:\"all\",value:\"All\"},TEAMS:{key:\"teams\",value:\"Teams\"},LEAGUES:{key:\"tab_title_tournaments\",value:\"Leagues\"},PLAYERS:{key:\"players\",value:\"Players\"},MATCHES:{key:\"matches_tab_title\",value:\"Matches\"}}}}]);",
+        "alue:\"All\"},TEAMS:{key:\"teams\",value:\"Teams\"},LEAGUES:{key:\"tab_title_tournaments\",value:\"Leagues\"},PLAYERS:{key:\"players\",value:\"Players\"},MATCHES:{key:\"matches_tab_title\",value:\"Matches\"}}}}]);"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/20961.adcbf843fc41885e.js",
+      "success": true,
+      "size": 673,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/25763.e7c1e113d38f57b7.js",
+      "success": true,
+      "size": 253,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/58080.910d2231ec3d8067.js",
+      "success": true,
+      "size": 7286,
+      "references": [],
+      "contexts": [
+        "er(t):n.addEventListener(\"change\",t),()=>{n.removeListener?n.removeListener(t):n.removeEventListener(\"change\",t)}},[e]);return(0,o.useSyncExternalStore)(t,()=>window.matchMedia(e).matches,()=>!1)}}}]);"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/webpack-8eb85cbe86752216.js",
+      "success": true,
+      "size": 20727,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/framework-67d4d417e66c598d.js",
+      "success": true,
+      "size": 218935,
+      "references": [],
+      "contexts": [
+        "ction uC(e,t,n){switch(e.tag){case 26:u_(e,t,n),e.flags&uN&&(null!==e.memoizedState?function(e,t,n,r){if(\"stylesheet\"===n.type&&(\"string\"!=typeof r.media||!1!==matchMedia(r.media).matches)&&0==(4&n.state.loading)){if(null===n.instance){var l=fh(r.href),a=t.querySelector(fg(l));if(a){null!==(t=a._p)&&\"object\"==typeof t&&\"function\"==typeof t.then&&(e.count++,e=fD.bind(e),t.then(e,e)),n.state.loading|=4,n.instance=a,tn(a);return}a=t.ownerDocument||t,r=fv(r),(l=fu.get(l))&&fS(r,l"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/main-fabd2bd83264eb38.js",
+      "success": true,
+      "size": 146890,
+      "references": [
+        "https://nextjs.org/docs/messages/invalid-multi-match"
+      ],
+      "contexts": [
+        "e(p.length),slashes:null}}},45889:(e,t,r)=>{\"use strict\";let n;Object.defineProperty(t,\"__esModule\",{value:!0});var a={createKey:function(){return J},default:function(){return et},matchesMiddleware:function(){return H}};for(var o in a)Object.defineProperty(t,o,{enumerable:!0,get:a[o]});let i=r(75591),s=r(66476),u=r(95661),l=r(65815),c=r(20075),f=s._(r(27055)),d=r(32962),p=r(61421),h=i._(r(33708)),m=r(42311),_=r(45322),g=r(45880),y=r(14296),P=r(59293),E=r(2171),b=r(89233);r(46",
+        "XT_DATA__.appGip&&!self.__NEXT_DATA__.gsp||!v&&!self.location.search&&0),this.state={route:E,pathname:e,query:t,asPath:v?e:r,isPreview:!!P,locale:void 0,isFallback:f},this._initialMatchesMiddlewarePromise=Promise.resolve(!1),!r.startsWith(\"//\")){let n={locale:d},a=(0,m.getURL)();this._initialMatchesMiddlewarePromise=H({router:this,locale:d,asPath:a}).then(o=>(n._shouldResolveHref=r!==e,this.changeState(\"replaceState\",o?a:(0,b.formatWithValidation)({pathname:(0,T.addBasePath)(",
+        "sPath:v?e:r,isPreview:!!P,locale:void 0,isFallback:f},this._initialMatchesMiddlewarePromise=Promise.resolve(!1),!r.startsWith(\"//\")){let n={locale:d},a=(0,m.getURL)();this._initialMatchesMiddlewarePromise=H({router:this,locale:d,asPath:a}).then(o=>(n._shouldResolveHref=r!==e,this.changeState(\"replaceState\",o?a:(0,b.formatWithValidation)({pathname:(0,T.addBasePath)(e),query:t}),a,n),o))}window.addEventListener(\"popstate\",this.onPopState),V&&(window.history.scrollRestoration=\"m",
+        "ription:(e,t,r)=>ep(Object.assign({},e,{App:t,scroll:r})),locale:a.locale,locales:a.locales,defaultLocale:h,domainLocales:a.domainLocales,isPreview:a.isPreview}),q=await n._initialMatchesMiddlewarePromise;let r={App:f,initial:!0,Component:p,props:a.props,err:t,isHydratePass:!0};e?.beforeRender&&await e.beforeRender(),ep(r)}(\"function\"==typeof t.default||\"object\"==typeof t.default&&null!==t.default)&&void 0===t.default.__esModule&&(Object.defineProperty(t.default,\"__esModule\","
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/pages/_app-78052130df299a76.js",
+      "success": true,
+      "size": 643730,
+      "references": [
+        "/api/data/matchDetails",
+        "/api/data/leagueDataForMatch?",
+        "/api/data/matchup?id=",
+        "/api/dataprovider/leagues",
+        "https://match.adsrvr.org/track/rid?ttd_pid=i19tfxw&fmt=json"
+      ],
+      "contexts": [
+        "tus?.finished&&!e?.header?.status?.cancelled),l=e=>!!(e&&Number.isInteger((0,i.R)(e))),u=()=>{let[,e]=(0,o.lT)().split(\"#\");if(!e)return{};let[t,r]=e.split(\":\"),i=Number(t);return{matchId:Number.isNaN(i)?void 0:i,tab:(e=>{if(!e)return null;let t=new URLSearchParams(e).get(\"tab\")??\"\";return Object.values(n.K).includes(t)?t:null})(r)??\"\"}}},10804:(e,t,r)=>{\"use strict\";r.d(t,{G:()=>s,Z:()=>a});var n=r(17790),o=r(54507);let i=(0,o.createContext)({opened:!1,open:()=>{},close:()=>",
+        "1,match_standard_alert_MissedPenalty:!1,match_standard_alert_Pause:!1,match_standard_alert_RedCard:!1,match_standard_alert_Reminder:!1,match_standard_alert_SO:!1},setting_favorite_matches:[],setting_currency_code:\"\",setting_measurement_system:\"\"})},d=(e,t=\"base64\")=>{let r=JSON.stringify(e);return\"base64\"===t?btoa(r):r},f=new Set([\"setting_beta_tester\"]),h=e=>Object.keys(e??{}).filter(e=>!f.has(e)).length;var p=r(94959);let g=(e,t)=>e?.length&&t?.length?e.slice().sort((e,r)=>",
+        "h_standard_alert_RedCard:v.zMY().optional(),match_standard_alert_Reminder:v.zMY().optional(),match_standard_alert_SO:v.zMY().optional()}).passthrough().optional(),setting_favorite_matches:v.YOg(v.aig()).optional().default([]),setting_currency_code:v.YjP().nullish(),setting_measurement_system:v.YjP().nullish(),setting_temperature_unit:v.YjP().nullish(),setting_beta_tester:v.zMY().nullish(),setting_odds_format:v.YjP().nullish(),web_odds_format_migrated:v.YjP().nullish()}).passt",
+        "r=V(l.favouriteAndAlertPlayersOrder,Number(t.id),r)),l);break;case\"match\":let u;a.settingsDataset.data=(i=e.settingsDataset.data,u=structuredClone(i),void 0!==r?u.setting_favorite_matches=V(u.setting_favorite_matches,Number(t.id),r):u.setting_favorite_matches.push(Number(t.id)),u)}return a},K.includes(t.type)?J:W(t))}case\"unfollow\":{let{entity:t}=e;return(0,Z.F)(e=>{var r,n,o,i;let a=structuredClone(e);switch(t.type){case\"team\":let s;a.favouriteTeamsDataset.data=((s=structure",
+        "sOrder,Number(t.id),r)),l);break;case\"match\":let u;a.settingsDataset.data=(i=e.settingsDataset.data,u=structuredClone(i),void 0!==r?u.setting_favorite_matches=V(u.setting_favorite_matches,Number(t.id),r):u.setting_favorite_matches.push(Number(t.id)),u)}return a},K.includes(t.type)?J:W(t))}case\"unfollow\":{let{entity:t}=e;return(0,Z.F)(e=>{var r,n,o,i;let a=structuredClone(e);switch(t.type){case\"team\":let s;a.favouriteTeamsDataset.data=((s=structuredClone(r=e.favouriteTeamsData",
+        "\":let u;a.settingsDataset.data=(i=e.settingsDataset.data,u=structuredClone(i),void 0!==r?u.setting_favorite_matches=V(u.setting_favorite_matches,Number(t.id),r):u.setting_favorite_matches.push(Number(t.id)),u)}return a},K.includes(t.type)?J:W(t))}case\"unfollow\":{let{entity:t}=e;return(0,Z.F)(e=>{var r,n,o,i;let a=structuredClone(e);switch(t.type){case\"team\":let s;a.favouriteTeamsDataset.data=((s=structuredClone(r=e.favouriteTeamsDataset.data)).favouriteTeams=r.favouriteTeams.",
+        "AlertPlayersOrder=o.favouriteAndAlertPlayersOrder.filter(e=>String(e)!==String(t.id)),l);break;case\"match\":{let r,n=((r=structuredClone(i=e.settingsDataset.data)).setting_favorite_matches=i.setting_favorite_matches.filter(e=>String(e)!==String(t.id)),r);a.settingsDataset.data=n}}return a},Q.includes(t.type)?J:L(t))}case\"enableAlert\":return W(e.entity);case\"disableAlert\":return L(e.entity);case\"reorder\":{let{type:t,entities:r}=e;return e=>{let n=structuredClone(e);switch(t){ca",
+        "teAndAlertPlayersOrder.filter(e=>String(e)!==String(t.id)),l);break;case\"match\":{let r,n=((r=structuredClone(i=e.settingsDataset.data)).setting_favorite_matches=i.setting_favorite_matches.filter(e=>String(e)!==String(t.id)),r);a.settingsDataset.data=n}}return a},Q.includes(t.type)?J:L(t))}case\"enableAlert\":return W(e.entity);case\"disableAlert\":return L(e.entity);case\"reorder\":{let{type:t,entities:r}=e;return e=>{let n=structuredClone(e);switch(t){case\"team\":let o;n.favouriteT",
+        "t o;return o=t.favouritePlayersDataset?.data,(o?.favouritePlayers??[]).some(t=>String(t.id)===String(e.id));case\"match\":let i;return i=t.settingsDataset?.data,(i?.setting_favorite_matches??[]).some(t=>String(t)===String(e.id));default:return!1}})(t,e)}catch(e){return console.error(\"isFollowing\",e),n(),!1}},[e,n]),u=(0,o.useCallback)(t=>{try{if(!e)return!1;return(e.settingsDataset?.data?.setting_alerts??[]).map(e=>e.split(\"_\")).filter(([e])=>e===t.type).filter(([,e])=>e===Stri",
+        "ame,ccode:e.CountryCode}))??[],players:(n=e.favouritePlayersDataset.data,g(n?.favouritePlayers?.map(e=>({id:e.id,name:e.name,teamId:0}))??[],n?.favouriteAndAlertPlayersOrder??[])),matches:(o=e.settingsDataset.data,o?.setting_favorite_matches?.map(e=>({id:e}))??[]),leaguesSortOrder:e.favouriteLeaguesDataset.data?.favouriteLeagues?.map(e=>String(e))??[],tv:e.tvScheduleDataset.data?.multiple_tv_schedule_country.map(e=>Number(e))??[],...(t=e.settingsDataset.data,{currency:t?.sett",
+        "layersDataset.data,g(n?.favouritePlayers?.map(e=>({id:e.id,name:e.name,teamId:0}))??[],n?.favouriteAndAlertPlayersOrder??[])),matches:(o=e.settingsDataset.data,o?.setting_favorite_matches?.map(e=>({id:e}))??[]),leaguesSortOrder:e.favouriteLeaguesDataset.data?.favouriteLeagues?.map(e=>String(e))??[],tv:e.tvScheduleDataset.data?.multiple_tv_schedule_country.map(e=>Number(e))??[],...(t=e.settingsDataset.data,{currency:t?.setting_currency_code??\"\",measurementSystem:b(m.j8,t?.sett",
+        "ormat_migrated!==\"1\"&&\"0\"===i?m.hA.Decimal:b(m.hA,i)),temperatureUnit:b(m.E1,t?.setting_temperature_unit),betaTester:t?.setting_beta_tester===!0})}:{teams:[],leagues:[],players:[],matches:[],leaguesSortOrder:[],tv:[],currency:\"\",measurementSystem:null,oddsFormat:null,temperatureUnit:null,betaTester:!1}})(e),isAppUser:M,clear:t,deleteProfile:r,toggleFollow:f,toggleAlert:v,isFollowing:s,isAlertsEnabled:u,reorderFollowingList:y,changeCurrency:w,changeMeasurementSystem:T,changeOd",
+        "Root)}function U(e){let{overflow:t,overflowX:r,overflowY:n,display:o}=J(e);return/auto|scroll|overlay|hidden|clip/.test(t+n+r)&&\"inline\"!==o&&\"contents\"!==o}function G(e){try{if(e.matches(\":popover-open\"))return!0}catch(e){}try{return e.matches(\":modal\")}catch(e){return!1}}let H=/transform|translate|scale|rotate|perspective|filter/,Y=/paint|layout|strict|content/,W=e=>!!e&&\"none\"!==e;function V(e){let t=D(e)?J(e):e;return W(t.transform)||W(t.translate)||W(t.scale)||W(t.rotate",
+        "n,display:o}=J(e);return/auto|scroll|overlay|hidden|clip/.test(t+n+r)&&\"inline\"!==o&&\"contents\"!==o}function G(e){try{if(e.matches(\":popover-open\"))return!0}catch(e){}try{return e.matches(\":modal\")}catch(e){return!1}}let H=/transform|translate|scale|rotate|perspective|filter/,Y=/paint|layout|strict|content/,W=e=>!!e&&\"none\"!==e;function V(e){let t=D(e)?J(e):e;return W(t.transform)||W(t.translate)||W(t.scale)||W(t.rotate)||W(t.perspective)||!q()&&(W(t.backdropFilter)||W(t.filt",
+        "tudio-develop\"];var y=r(6123),w=r(35919),T=r(64980),k=r(63580),S=r(6004),x=r(85366),_=r(5247),E=r(51953),C=r(72283),O=r(18857);let A=()=>{let e=(0,C.Z)()??null,{mfData:t}=(0,k.O)({matchId:e});return t?(0,x.f)({lid:t?.general?.leagueId?.toString(),mid:t?.general?.matchId?.toString(),htid:t?.general?.homeTeam?.id?.toString(),atid:t?.general?.awayTeam?.id?.toString()}):{}},I={userId:\"\",privilegedUser:\"false\",fotmobPlus:\"false\",betaTester:\"false\",locale:\"\",path:\"\",countryCode:\"\",",
+        ",_=r(5247),E=r(51953),C=r(72283),O=r(18857);let A=()=>{let e=(0,C.Z)()??null,{mfData:t}=(0,k.O)({matchId:e});return t?(0,x.f)({lid:t?.general?.leagueId?.toString(),mid:t?.general?.matchId?.toString(),htid:t?.general?.homeTeam?.id?.toString(),atid:t?.general?.awayTeam?.id?.toString()}):{}},I={userId:\"\",privilegedUser:\"false\",fotmobPlus:\"false\",betaTester:\"false\",locale:\"\",path:\"\",countryCode:\"\",host:\"\",matchId:\"\",awayTeamId:\"\",homeTeamId:\"\",leagueId:\"\"},P=(e={})=>({...I,...e})",
+        "?.id?.toString(),atid:t?.general?.awayTeam?.id?.toString()}):{}},I={userId:\"\",privilegedUser:\"false\",fotmobPlus:\"false\",betaTester:\"false\",locale:\"\",path:\"\",countryCode:\"\",host:\"\",matchId:\"\",awayTeamId:\"\",homeTeamId:\"\",leagueId:\"\"},P=(e={})=>({...I,...e}),R=e=>{let{userId:t,...r}=e;return{userId:t,properties:r}};var M=r(36710),N=r(80021);let L=e=>e?\"true\":\"false\";var B=r(60781);let $=({children:e})=>{var t;let r,i,a=(0,M.lT)(),{locale:s}=(0,f.Y)(),{mid:l,atid:u,htid:c,lid:d}=",
+        "iewAs:m,loggedIn:!!p?.loggedIn,betaOptIn:k&&v});return t=P({userId:p?.email??\"\",privilegedUser:S,fotmobPlus:b?\"true\":\"false\",betaTester:x,locale:s??\"\",path:a??\"\",countryCode:h??\"\",matchId:l??\"\",awayTeamId:u??\"\",homeTeamId:c??\"\",leagueId:d??\"\"}),r=(0,y.useUnleashClient)(),i=JSON.stringify(t),(0,o.useEffect)(()=>{let e,n={...t,host:window.location.host};Object.entries(n).some((e=r.getContext(),([t,r])=>void 0===r&&(void 0!==e[t]||void 0!==e.properties[t])||e[t]!==r&&e.propertie",
+        "X,{}),(0,n.Y)(eQ,{}),(0,n.Y)(e2,{children:(0,n.Y)($,{children:(0,n.Y)(e6,{noHeader:i,horizontalPadding:r,breadcrumbs:e,children:t})})})]})}let e3={\"/rumours\":\"/transfers\",\"/match/[matchId]/[[...slug]]\":\"/matches/[seo]/[h2h]\"},e4=({children:e})=>{let t,r=e3[t=(0,eb.useRouter)().pathname.replace(\"/[lng]\",\"\")||\"/\"]??t,i=(0,B._P)(\"web-page-transitions\"),[a,s]=(0,o.useState)({pageType:r,enabled:i});return(a.pageType!==r&&s({pageType:r,enabled:i}),(0,o.useEffect)(()=>{if(!i)return;",
+        "n.Y)(e2,{children:(0,n.Y)($,{children:(0,n.Y)(e6,{noHeader:i,horizontalPadding:r,breadcrumbs:e,children:t})})})]})}let e3={\"/rumours\":\"/transfers\",\"/match/[matchId]/[[...slug]]\":\"/matches/[seo]/[h2h]\"},e4=({children:e})=>{let t,r=e3[t=(0,eb.useRouter)().pathname.replace(\"/[lng]\",\"\")||\"/\"]??t,i=(0,B._P)(\"web-page-transitions\"),[a,s]=(0,o.useState)({pageType:r,enabled:i});return(a.pageType!==r&&s({pageType:r,enabled:i}),(0,o.useEffect)(()=>{if(!i)return;let{style:e}=document.do"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/62390-a6b9668c597cc086.js",
+      "success": true,
+      "size": 34737,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/88158-56c1e3c0d72f1d8d.js",
+      "success": true,
+      "size": 7505,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/47749-547d258a009501e2.js",
+      "success": true,
+      "size": 16341,
+      "references": [],
+      "contexts": [
+        "t(a):a}}var w=(e,t)=>\"function\"==typeof e?e(t):e,x=(i=0,()=>(++i).toString()),A=()=>{if(void 0===a&&\"u\">typeof window){let e=matchMedia(\"(prefers-reduced-motion: reduce)\");a=!e||e.matches}return a},k=\"default\",E=(e,t)=>{let{toastLimit:r}=e.settings;switch(t.type){case 0:return{...e,toasts:[t.toast,...e.toasts].slice(0,r)};case 1:return{...e,toasts:e.toasts.map(e=>e.id===t.toast.id?{...e,...t.toast}:e)};case 2:let{toast:i}=t;return E(e,{type:+!!e.toasts.find(e=>e.id===i.id),to"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/15951-077fea5760d75bb6.js",
+      "success": true,
+      "size": 47205,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/93896-f3e7d42eafc095b3.js",
+      "success": true,
+      "size": 11447,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/39286-502c8daffcfc32c7.js",
+      "success": true,
+      "size": 8829,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/30297-e8dd9cb0677a6ec4.js",
+      "success": true,
+      "size": 22274,
+      "references": [],
+      "contexts": [
+        ":e,isOn:t})=>g(e,t?\"selected\":\"default\"),\" \",({theme:e})=>(0,d.Q)((0,o.AH)`\n      opacity: 1;\n      ${g(e,\"hover\")}\n    `),\":active{opacity:1;\",({theme:e})=>g(e,\"active\"),\"}\"),u=({matchId:e,kickoffTime:t})=>{let{available:a,spoilerFreeMode:l,label:o,stage:r,toggle:d}=(0,p.m)(e,t,\"match_row\");return a?(0,i.Y)(s.Bc,{children:(0,i.FD)(s.m_,{children:[(0,i.Y)(s.k$,{asChild:!0,children:(0,i.Y)(m,{type:\"button\",isOn:l,\"aria-label\":o,onClick:e=>{e.preventDefault(),e.stopPropagation(",
+        ",{state:e,size:20})})})};var K=a(22923),J=a(82205),Q=a(24709);let U=e=>(document.addEventListener(\"visibilitychange\",e),()=>document.removeEventListener(\"visibilitychange\",e)),X=({matchId:e})=>{let t=(0,K.TZ)(),{ref:a,inView:o}=(0,J.Wx)({threshold:.5}),n=(0,l.useSyncExternalStore)(U,()=>\"visible\"===document.visibilityState,()=>!1),r=o&&n;return(0,l.useEffect)(()=>{r&&t(e)},[r,e,t]),(0,i.Y)(\"span\",{ref:a,\"aria-hidden\":!0,className:\"pointer-events-none absolute inset-0\"})},ee=(",
+        "ocument.visibilityState,()=>!1),r=o&&n;return(0,l.useEffect)(()=>{r&&t(e)},[r,e,t]),(0,i.Y)(\"span\",{ref:a,\"aria-hidden\":!0,className:\"pointer-events-none absolute inset-0\"})},ee=({matchId:e,recentGoal:t})=>t&&(0,Q.g)(t.seenAt)?(0,i.Y)(X,{matchId:e},t.goalAt):null,et=p()(()=>a.e(60682).then(a.bind(a,60682)).then(e=>e.LiveScoreMatchStatus),{loadableGenerated:{webpack:()=>[60682]},loading:()=>(0,i.Y)(\"div\",{})}),ea=({match:e,tvFilter:t,showFemaleSuffix:a,translationMapping:l,inF",
+        "t)(()=>{r&&t(e)},[r,e,t]),(0,i.Y)(\"span\",{ref:a,\"aria-hidden\":!0,className:\"pointer-events-none absolute inset-0\"})},ee=({matchId:e,recentGoal:t})=>t&&(0,Q.g)(t.seenAt)?(0,i.Y)(X,{matchId:e},t.goalAt):null,et=p()(()=>a.e(60682).then(a.bind(a,60682)).then(e=>e.LiveScoreMatchStatus),{loadableGenerated:{webpack:()=>[60682]},loading:()=>(0,i.Y)(\"div\",{})}),ea=({match:e,tvFilter:t,showFemaleSuffix:a,translationMapping:l,inFavorites:h,nodeRef:p})=>{let Y,{t:A}=(0,d.Bd)(),{locale:k}",
+        "Time:I?.(),isRecentGoal:G,locale:k,t:A,spoilerFreeMode:!!C,finalResultOnly:!!M});return(0,i.FD)(S.Be,{\"data-testid\":w.J.match,ref:p,tvFilter:t,isRecentGoal:G,children:[(0,i.Y)(ee,{matchId:e.id,recentGoal:B}),(0,i.FD)(S.u5,{as:o.Link,href:_,\"data-spoiler-guard\":(0,f.Av)(C,e.id),shallow:!0,\"aria-label\":$,children:[(0,i.FD)(S.tm,{children:[(0,i.Y)(F.z,{isHome:!0,name:z,id:e.home.id,matchId:e.id,isAggregatedLoser:e.home.id===e.eliminatedTeamId},\"home\"),H&&(0,i.Y)(q,{status:e?.sta",
+        "l:B}),(0,i.FD)(S.u5,{as:o.Link,href:_,\"data-spoiler-guard\":(0,f.Av)(C,e.id),shallow:!0,\"aria-label\":$,children:[(0,i.FD)(S.tm,{children:[(0,i.Y)(F.z,{isHome:!0,name:z,id:e.home.id,matchId:e.id,isAggregatedLoser:e.home.id===e.eliminatedTeamId},\"home\"),H&&(0,i.Y)(q,{status:e?.status,statusText:H,isRecentGoal:G}),!H&&M&&(0,i.Y)(Z,{state:M})]}),(0,i.Y)(et,{matchId:e.id,status:e?.status,alwaysShowFullStatus:!1,isNextDay:!!e?.isNextDay,highlightHomeScore:B?.homeScored,highlightAway",
+        "e.id,matchId:e.id,isAggregatedLoser:e.home.id===e.eliminatedTeamId},\"home\"),H&&(0,i.Y)(q,{status:e?.status,statusText:H,isRecentGoal:G}),!H&&M&&(0,i.Y)(Z,{state:M})]}),(0,i.Y)(et,{matchId:e.id,status:e?.status,alwaysShowFullStatus:!1,isNextDay:!!e?.isNextDay,highlightHomeScore:B?.homeScored,highlightAwayScore:B?.awayScored}),(0,i.Y)(S.PN,{children:(0,i.Y)(F.z,{name:D,id:e.away.id,matchId:e.id,isAggregatedLoser:e.away.id===e.eliminatedTeamId},\"away\")}),!e.status?.finished&&(0,",
+        "status,alwaysShowFullStatus:!1,isNextDay:!!e?.isNextDay,highlightHomeScore:B?.homeScored,highlightAwayScore:B?.awayScored}),(0,i.Y)(S.PN,{children:(0,i.Y)(F.z,{name:D,id:e.away.id,matchId:e.id,isAggregatedLoser:e.away.id===e.eliminatedTeamId},\"away\")}),!e.status?.finished&&(0,i.Y)(L,{tv:e.tv,tvFilter:t,hasAudio:!!e.hasAudio,hasStarted:!!e.status?.started,isPostponed:j})]}),(0,i.FD)(S.me,{children:[(0,i.Y)(y.l,{matchId:e.id,kickoffTime:e.status?.utcTime}),(0,i.Y)(m.oB,{showAct",
+        "dTeamId},\"away\")}),!e.status?.finished&&(0,i.Y)(L,{tv:e.tv,tvFilter:t,hasAudio:!!e.hasAudio,hasStarted:!!e.status?.started,isPostponed:j})]}),(0,i.FD)(S.me,{children:[(0,i.Y)(y.l,{matchId:e.id,kickoffTime:e.status?.utcTime}),(0,i.Y)(m.oB,{showActive:!h,data:{type:\"match\",id:e.id}})]})]})}},20591:(e,t,a)=>{a.d(t,{Be:()=>c,PN:()=>u,me:()=>p,my:()=>m,tm:()=>g,u5:()=>h});var i=a(12794),l=a(60909),o=a(86801),n=a(22945),r=a(60180),d=a(37430),s=a(4548);let c=(0,l.A)(\"div\",{target:\"e",
+        ")+1e4),h=(e,t)=>new Map(Array.from(e).filter(([,e])=>t<c(e))),p=\"fotmob:recentGoals\",g=r.Ikc({polledAt:r.aig(),scores:r.YOg(r.PVZ([r.aig(),r.aig(),r.aig()])),goals:r.YOg(s.extend({matchId:r.aig()}))}),m=(0,l.createContext)(new Map),u=(0,l.createContext)(()=>{}),w=()=>(0,l.useContext)(u),v=e=>{let t=(0,l.useContext)(m).get(e);return(0,o.D8)(e)?void 0:t},f={poll:null,goals:new Map},x=({leagues:e,fetchedAt:t,enabled:a,children:o})=>{let{goals:r,markSeen:s}=((e,t,a)=>{let[i,o]=(0",
+        "||e-t.data.polledAt>12e4)return null;let{polledAt:a,scores:i,goals:l}=t.data;return{poll:{polledAt:a,scores:new Map(i.map(([e,t,a])=>[e,{home:t,away:a}]))},goals:h(new Map(l.map(({matchId:e,...t})=>[e,t])),e)}}catch(e){return null}})(a)??i,new Map(e.flatMap(e=>e.matches??[]).filter(e=>!(e.status?.periodLength<45)).map(e=>[e.id,{home:e.home.score,away:e.away.score}])),t??a))}(0,l.useEffect)(()=>{(({poll:e,goals:t})=>{if(e)try{window.localStorage.setItem(p,JSON.stringify({polle",
+        "{poll:{polledAt:a,scores:new Map(i.map(([e,t,a])=>[e,{home:t,away:a}]))},goals:h(new Map(l.map(({matchId:e,...t})=>[e,t])),e)}}catch(e){return null}})(a)??i,new Map(e.flatMap(e=>e.matches??[]).filter(e=>!(e.status?.periodLength<45)).map(e=>[e.id,{home:e.home.score,away:e.away.score}])),t??a))}(0,l.useEffect)(()=>{(({poll:e,goals:t})=>{if(e)try{window.localStorage.setItem(p,JSON.stringify({polledAt:e.polledAt,scores:Array.from(e.scores,([e,{home:t,away:a}])=>[e,t,a]),goals:Arr",
+        "l:e,goals:t})=>{if(e)try{window.localStorage.setItem(p,JSON.stringify({polledAt:e.polledAt,scores:Array.from(e.scores,([e,{home:t,away:a}])=>[e,t,a]),goals:Array.from(t,([e,t])=>({matchId:e,...t}))}))}catch(e){console.warn(\"Could not store recent goals\",e)}})(i)},[i]);let{goals:u}=i;return(0,l.useEffect)(()=>{if(!u.size)return;let e=setTimeout(()=>o(e=>({...e,goals:h(e.goals,Date.now())})),Math.max(0,Math.min(...Array.from(u.values(),c))-Date.now()));return()=>clearTimeout(e)",
+        "\",{target:\"e8a4mts2\",label:\"TeamIconWrapper\"})(\"flex-shrink:0;width:22px;height:22px;@media \",o.HP.mobile,\"{width:18px;height:18px;}\"),h=({name:e,id:t,isAggregatedLoser:a,isHome:l,matchId:o})=>(0,i.FD)(s,{isHome:l,children:[a?(0,i.Y)(r.qP,{matchId:o,fallback:(0,i.Y)(d,{children:e}),children:(0,i.Y)(d,{isAggregatedLoser:!0,children:e})}):(0,i.Y)(d,{children:e}),(0,i.Y)(c,{children:(0,i.Y)(n.TeamIcon,{id:t,width:22})})]})},74220:(e,t,a)=>{a.d(t,{J:()=>i});let i={league:\"livesco",
+        "0;width:22px;height:22px;@media \",o.HP.mobile,\"{width:18px;height:18px;}\"),h=({name:e,id:t,isAggregatedLoser:a,isHome:l,matchId:o})=>(0,i.FD)(s,{isHome:l,children:[a?(0,i.Y)(r.qP,{matchId:o,fallback:(0,i.Y)(d,{children:e}),children:(0,i.Y)(d,{isAggregatedLoser:!0,children:e})}):(0,i.Y)(d,{children:e}),(0,i.Y)(c,{children:(0,i.Y)(n.TeamIcon,{id:t,width:22})})]})},74220:(e,t,a)=>{a.d(t,{J:()=>i});let i={league:\"livescores-league\",match:\"livescores-match\",news:\"frontpage-news\"}}"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/52859-d6a8c2e81b0451ab.js",
+      "success": true,
+      "size": 8725,
+      "references": [
+        "https://images.fotmob.com/image_resources/logo/leaguelogo/${t?"
+      ],
+      "contexts": [
+        ".L)())?{}:{id:u},m=e=>{e.preventDefault();let t=document.getElementById(u);t&&(t.scrollIntoView(),t.focus({preventScroll:!0}))},g=()=>{let{t:e}=(0,s.Bd)(),t=(0,n.L)().startsWith(\"/matches/\")?{href:`#${u}`,onClick:m}:{href:`#${u}`};return(0,l.Y)(c,{...t,children:e(\"skip_to_main_content\")})}},38829:(e,t,r)=>{let l;r.d(t,{D8:()=>f,Ig:()=>g,Lv:()=>v,ZT:()=>h});var a=r(54507),n=r(347),i=r(24709);let o=\"fotmob:spoilerFreeMatches\",s=\"fotmob:spoilerFreeMatchesChange\",c=n.g1P(n.YjP(),",
+        ",l.Y)(c,{...t,children:e(\"skip_to_main_content\")})}},38829:(e,t,r)=>{let l;r.d(t,{D8:()=>f,Ig:()=>g,Lv:()=>v,ZT:()=>h});var a=r(54507),n=r(347),i=r(24709);let o=\"fotmob:spoilerFreeMatches\",s=\"fotmob:spoilerFreeMatchesChange\",c=n.g1P(n.YjP(),n.aig()),d=()=>{try{let e=localStorage.getItem(o);return l?.stored!==e&&(l={stored:e,matches:(e=>{try{let t=c.safeParse(JSON.parse(e));return t.success?t.data:{}}catch{return{}}})(e)}),l.matches}catch{return{}}},u=e=>new Date(e).getTime()+",
+        "_to_main_content\")})}},38829:(e,t,r)=>{let l;r.d(t,{D8:()=>f,Ig:()=>g,Lv:()=>v,ZT:()=>h});var a=r(54507),n=r(347),i=r(24709);let o=\"fotmob:spoilerFreeMatches\",s=\"fotmob:spoilerFreeMatchesChange\",c=n.g1P(n.YjP(),n.aig()),d=()=>{try{let e=localStorage.getItem(o);return l?.stored!==e&&(l={stored:e,matches:(e=>{try{let t=c.safeParse(JSON.parse(e));return t.success?t.data:{}}catch{return{}}})(e)}),l.matches}catch{return{}}},u=e=>new Date(e).getTime()+432e5,h=(e,t=Date.now())=>u(e)",
+        "r(24709);let o=\"fotmob:spoilerFreeMatches\",s=\"fotmob:spoilerFreeMatchesChange\",c=n.g1P(n.YjP(),n.aig()),d=()=>{try{let e=localStorage.getItem(o);return l?.stored!==e&&(l={stored:e,matches:(e=>{try{let t=c.safeParse(JSON.parse(e));return t.success?t.data:{}}catch{return{}}})(e)}),l.matches}catch{return{}}},u=e=>new Date(e).getTime()+432e5,h=(e,t=Date.now())=>u(e)>t,m=()=>{let e=Date.now();return Object.entries(d()).filter(([,t])=>t>e).map(([e])=>e).join(\",\")},g=(e,t,r)=>{let l",
+        "),d=()=>{try{let e=localStorage.getItem(o);return l?.stored!==e&&(l={stored:e,matches:(e=>{try{let t=c.safeParse(JSON.parse(e));return t.success?t.data:{}}catch{return{}}})(e)}),l.matches}catch{return{}}},u=e=>new Date(e).getTime()+432e5,h=(e,t=Date.now())=>u(e)>t,m=()=>{let e=Date.now();return Object.entries(d()).filter(([,t])=>t>e).map(([e])=>e).join(\",\")},g=(e,t,r)=>{let l=String(e),a=Date.now(),n=Object.fromEntries(Object.entries(d()).filter(([e,t])=>e!==l&&t>a)),i=r?{...",
+        "story.length>2,()=>!1)},69485:(e,t,r)=>{r.d(t,{Av:()=>i,Dz:()=>s,qP:()=>o});var l=r(17790);r(54507);var a=r(38829),n=r(95508);let i=(e,t)=>null===e?[t].flat().join(\" \"):void 0,o=({matchId:e,fallback:t=null,children:r})=>{let n=(0,a.D8)(e);return n?t:(0,l.Y)(\"span\",{className:\"contents\",\"data-spoiler-guard\":i(n,e),children:r})},s=({matchId:e,size:t,children:r})=>(0,l.Y)(o,{matchId:e,fallback:(0,l.Y)(n.v,{size:t}),children:r})},72196:(e,t,r)=>{r.d(t,{xj:()=>d});var l=r(24709),a",
+        "lat().join(\" \"):void 0,o=({matchId:e,fallback:t=null,children:r})=>{let n=(0,a.D8)(e);return n?t:(0,l.Y)(\"span\",{className:\"contents\",\"data-spoiler-guard\":i(n,e),children:r})},s=({matchId:e,size:t,children:r})=>(0,l.Y)(o,{matchId:e,fallback:(0,l.Y)(n.v,{size:t}),children:r})},72196:(e,t,r)=>{r.d(t,{xj:()=>d});var l=r(24709),a=r(56666),n=r(75039);let i=e=>(0,n.y)(e);var o=r(29666),s=r(65792);let c=(e,t,r)=>{let l=new URLSearchParams;e&&l.set(\"player\",String(e)),t&&l.set(\"tz\",t",
+        "ack:t=null,children:r})=>{let n=(0,a.D8)(e);return n?t:(0,l.Y)(\"span\",{className:\"contents\",\"data-spoiler-guard\":i(n,e),children:r})},s=({matchId:e,size:t,children:r})=>(0,l.Y)(o,{matchId:e,fallback:(0,l.Y)(n.v,{size:t}),children:r})},72196:(e,t,r)=>{r.d(t,{xj:()=>d});var l=r(24709),a=r(56666),n=r(75039);let i=e=>(0,n.y)(e);var o=r(29666),s=r(65792);let c=(e,t,r)=>{let l=new URLSearchParams;e&&l.set(\"player\",String(e)),t&&l.set(\"tz\",t),Object.entries(r??{}).forEach(([e,t])=>{",
+        ">!(0,n.y)(e??\"\")))return null;let[c,d]=(r=[e,t],a=e=>Number(e?.id??0),!r?[]:r.slice().sort((e,t)=>a(e)-a(t))).map(e=>e.name),u=`${i(c)}-vs-${i(d)}`,h=(0,o.Kt)(e?.id,t?.id);return`/matches/${(0,s.bb)(u,h)}`})(t,r);if(!p){(0,a.u4)(Error(`Unable to construct h2hId for ${t?.id} vs ${r?.id} - ${e}`));let l=c(null,d?.tz);return`/match/${e}${l}`}let b=c(d?.playerId,d?.tz,d?.extraQuery),f=(u=d?.tab,h=new URLSearchParams,u&&h.set(\"tab\",u),g=(m=h.toString())?`:${m}`:\"\",`#${e}${g}`);ret"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/56270-ea347688363439fc.js",
+      "success": true,
+      "size": 25220,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/76979-ab4a1c3a19f1b6c0.js",
+      "success": true,
+      "size": 63047,
+      "references": [
+        "/api/data/audio-matches",
+        "/api/data/matches"
+      ],
+      "contexts": [
+        "97);let Y=w.G?5e3:1e4,S=w.G?5e3:3e4,k=w.G?5e3:12e4;var L=a(6414);let N=()=>{let e=(0,n.x)(),t=e<(0,l.A)(new Date,i.fZ),a=(0,r.useCallback)(t=>{let a;return a=t?.leagues?.some(e=>e.matches?.some(e=>e.status?.ongoing)),(0,u.g)(t)||a?Y:e===(0,l.A)(new Date,i.fZ)?S:k},[e]);return(0,x.w)(e,a,{includeNextDayLateNight:!t})},T=()=>{var e;let{translationMap:t,isTranslationMapLoading:a}=(0,y.Bd)(),{profileData:r,isLoading:l}=(0,b.yC)(),i=(e=>{let{countryCode:t,timezone:a}=(0,m.L)(),r=e",
+        ",f.jy)(\"/api/data/liveTvChannels\",{countryCode:t,ids:r}):null,{data:i}=(0,g.u)(l,C);return i??{}})(r),n=(()=>{let{i18n:e}=(0,y.Bd)(),t=(0,L.cO)(),{data:a}=(0,g.u)(\"/api/data/audio-matches\",f.Tt);return a?a.filter(a=>a.langs.some(a=>[e.language,t].concat(\"en\").includes((e=>{switch(e){case\"ENG\":return\"en\";case\"BRA\":return\"pt-BR\";case\"FRA\":return\"fr\";case\"NED\":return\"nl\";case\"GER\":return\"de\";case\"ITA\":return\"it\";case\"ROU\":return\"ro\";case\"POR\":return\"pt\";case\"BUL\":return\"bg\";case",
+        "ase\"GRE\":return\"el\";default:return\"\"}})(a)))):[]})(),{data:d,error:c}=N();return{error:c,leagues:d?.leagues?.length?(e=d.leagues,function(e,t,a){var r,l;let i,n,{leagues:d,teams:c,matches:m}=t,g=[...e].sort((e,t)=>{if((0,u.g)(e.localRank)&&t.localRank>=0)return 1;if((0,u.g)(t.localRank)&&e.localRank>=0)return -1;if(e.localRank!==t.localRank)return e.localRank-t.localRank;if(e.ccode===t.ccode&&e.internalRank!==t.internalRank)return t.internalRank-e.internalRank;let r=h(a,e),l=",
+        "de===t.ccode&&e.internalRank!==t.internalRank)return t.internalRank-e.internalRank;let r=h(a,e),l=h(a,t);return r.localeCompare(l,a?.Language)}),p=(r=c??[],l=m??[],(i=g.reduce((e,{matches:t})=>[...e,...t.filter(e=>l.some(t=>t.id===e.id)||r.some(t=>[e.home.id,e.away.id].includes(t.id)))],[]).sort((e,t)=>e.timeTS-t.timeTS).sort((e,t)=>e.status.finished-t.status.finished).sort((e,t)=>e.status.cancelled-t.status.cancelled)).length?{ccode:o._f,matches:i,name:\"Favorites\",id:\"favori",
+        "ay.id].includes(t.id)))],[]).sort((e,t)=>e.timeTS-t.timeTS).sort((e,t)=>e.status.finished-t.status.finished).sort((e,t)=>e.status.cancelled-t.status.cancelled)).length?{ccode:o._f,matches:i,name:\"Favorites\",id:\"favorites\",primaryId:\"favorites\"}:null),f=(n=d?.map(({id:e})=>e)??[],g.filter(e=>n.includes(e.primaryId)).sort((e,t)=>n.indexOf(e.primaryId)-n.indexOf(t.primaryId)).map(e=>({...e,isFollowed:!0})));return(0,s.h)([p,...f,...g].filter(Boolean),({id:e,groupName:t})=>`${e}-",
+        "t)=>n.indexOf(e.primaryId)-n.indexOf(t.primaryId)).map(e=>({...e,isFollowed:!0})));return(0,s.h)([p,...f,...g].filter(Boolean),({id:e,groupName:t})=>`${e}-${t}`)}(e?.map(e=>({...e,matches:e?.matches?.map(e=>({...e,tv:i[e.id]?.map(e=>({name:e}))??null,hasAudio:(n||[]).some(t=>Number(t.id)===e.id)}))})),r??{},t)):null,translationMapping:t,fetching:!d||a||l,fetchedAt:d?.fetchedAt}}},24774:(e,t,a)=>{a.r(t),a.d(t,{CollapseLeaguesSvg:()=>l});var r=a(17790);a(54507);let l=({color:e=",
+        "Of(e.primaryId)-n.indexOf(t.primaryId)).map(e=>({...e,isFollowed:!0})));return(0,s.h)([p,...f,...g].filter(Boolean),({id:e,groupName:t})=>`${e}-${t}`)}(e?.map(e=>({...e,matches:e?.matches?.map(e=>({...e,tv:i[e.id]?.map(e=>({name:e}))??null,hasAudio:(n||[]).some(t=>Number(t.id)===e.id)}))})),r??{},t)):null,translationMapping:t,fetching:!d||a||l,fetchedAt:d?.fetchedAt}}},24774:(e,t,a)=>{a.r(t),a.d(t,{CollapseLeaguesSvg:()=>l});var r=a(17790);a(54507);let l=({color:e=\"black\"})=>",
+        "yDown:t=>{\"Escape\"===t.key&&e.current?.blur()}});(0,eu.HL)(()=>{o((0,q.k0)(s,{q:p},d),void 0,{shallow:!0})},[p]);let b=(0,l.useCallback)(e=>{let{value:t}=e.target;(0,V.$s)(\"filter_matches\",t),f(t)},[f]);return(0,r.FD)(ev,{children:[(0,r.Y)(ed.FilterIconSvg,{color:i.GlobalColorScheme.Text.secondaryText2,width:18}),(0,r.Y)(eC,{placeholder:n(\"filter\",\"Filter\"),\"aria-label\":n(\"filter\",\"Filter\"),\"aria-keyshortcuts\":C,ref:v,onChange:b,onKeyDown:x,value:p,id:m,theme:i})]})}var eb=a(",
+        "udes(t),ek=()=>{let e=(0,T.IT)(),{t}=(0,c.Bd)(),a=(0,J.J)(),{globalCollapseAll:l,toggleCollapseAll:i}=(0,eb.G)(),n=(0,W.useRouter)(),{getLocaleUrl:o}=(0,K.Y)(),s=(e,t)=>{(0,V.$s)(\"matches_filter\",e),n.push(o(t),void 0,{shallow:!0,scroll:!1})},d=t=>\"all\"===e.show?t:e.show?.includes(t)?e.show.replace(t,\"\"):e.show?e.show+t:t,u=e.filter===eY,h=(0,q.Vg)({show:d(ew)}),m=(0,q.Vg)({show:d(\"tv\")}),g=(0,q.Vg)({filter:u?null:eY}),p=(0,b.x)()===(0,x.A)(new Date,y.fZ),f=a&&l?t(\"expand_all",
+        "guesSvg,{color:\"currentColor\"}):(0,r.Y)(U.CollapseLeaguesSvg,{color:\"currentColor\"})})}),(0,r.Y)(ey.ZI,{children:f})]})]})};var eL=a(38158);let eN=e=>e?.reduce((e,t)=>(e.push(...t.matches),e),[])?.sort((e,t)=>e.timeTS>t.timeTS?1:e.timeTS<t.timeTS?-1:0).filter((e,t,a)=>a.findIndex(t=>t.id===e.id)===t),eT=(e,t)=>e?.reduce((e,a)=>{let r=a.matches.filter(t);if(r.length){let t={...a,matches:r};e.push(t)}return e},[]),eA=(e,t,a,r)=>{let{fullName:l}=(0,P.n)({teamId:e,name:t,translat",
+        "e((e,t)=>(e.push(...t.matches),e),[])?.sort((e,t)=>e.timeTS>t.timeTS?1:e.timeTS<t.timeTS?-1:0).filter((e,t,a)=>a.findIndex(t=>t.id===e.id)===t),eT=(e,t)=>e?.reduce((e,a)=>{let r=a.matches.filter(t);if(r.length){let t={...a,matches:r};e.push(t)}return e},[]),eA=(e,t,a,r)=>{let{fullName:l}=(0,P.n)({teamId:e,name:t,translationMap:a});return(0,M.C)(l,r,!0)};var eD=a(24120);let eI=(0,i.A)(\"section\",{target:\"e19gwuxk0\",label:\"LeaguesListWrapperCSS\"})('width:100%;[class*=\"Livescores",
+        "((e,t)=>e.timeTS>t.timeTS?1:e.timeTS<t.timeTS?-1:0).filter((e,t,a)=>a.findIndex(t=>t.id===e.id)===t),eT=(e,t)=>e?.reduce((e,a)=>{let r=a.matches.filter(t);if(r.length){let t={...a,matches:r};e.push(t)}return e},[]),eA=(e,t,a,r)=>{let{fullName:l}=(0,P.n)({teamId:e,name:t,translationMap:a});return(0,M.C)(l,r,!0)};var eD=a(24120);let eI=(0,i.A)(\"section\",{target:\"e19gwuxk0\",label:\"LeaguesListWrapperCSS\"})('width:100%;[class*=\"LivescoresFilterCSS\"]{display:none;}@media ',n.HP.tab",
+        "eme.Background.card,\";\"),e_=(0,i.A)(\"div\",{target:\"e19gwuxk2\",label:\"LeaguesListItselfCSS\"})(\"height:calc(100% - 60px);width:100%;\"),eF=(0,i.A)(\"span\",{target:\"e19gwuxk3\",label:\"NoMatchesCSS\"})(\"display:flex;justify-content:center;padding-top:8px;color:\",e=>e.theme.GlobalColorScheme.Text.secondaryText2,\";font-size:14px;line-height:18px;\");a(21839);var eP=a(44361),ej=a(85095);let eH=(0,i.A)(\"div\",{target:\"elc87dx0\",label:\"LiveScoreSkeletonWrapper\"})(\"margin-bottom:\",n.Mb.gap,\"",
+        "eO=a(39763),eZ=a(42381),eW=a(34075),eK=a(73845),eq=a(47124),eV=a(19423),eJ=a(47066),eU=a(7768),eQ=a(55859);let eX=({group:e,showWorldCupBackground:t})=>{let a=e.reduce((e,t)=>e+(t.matches?.length||0),0),l=e.reduce((e,t)=>e+(t.matches?.filter(e=>(0,eQ.Hw)(e.statusId)).length||0),0);return(0,r.Y)(\"span\",{className:(0,eZ.cn)(\"flex min-w-5 items-center justify-center rounded-xl px-1.5 py-0.5\",\"text-[11px] font-medium text-primary-foreground\",t?\"bg-livescores-collapse-icon-worldcu",
+        "),eq=a(47124),eV=a(19423),eJ=a(47066),eU=a(7768),eQ=a(55859);let eX=({group:e,showWorldCupBackground:t})=>{let a=e.reduce((e,t)=>e+(t.matches?.length||0),0),l=e.reduce((e,t)=>e+(t.matches?.filter(e=>(0,eQ.Hw)(e.statusId)).length||0),0);return(0,r.Y)(\"span\",{className:(0,eZ.cn)(\"flex min-w-5 items-center justify-center rounded-xl px-1.5 py-0.5\",\"text-[11px] font-medium text-primary-foreground\",t?\"bg-livescores-collapse-icon-worldcup\":\"bg-livescores-collapse-icon\",l>0&&\"bg-text",
+        "Y)(),d=e?.[0],u=(0,l.useId)(),h=function(e,t,a,l,i){let{ccode:n}=t,o=\"INT\"===n||n===B._f?\"\":n,s=(({group:e,country:t,includeRound:a,translationMapping:r,t:l,locale:i})=>{if(!e||!e.matches||!e.matches[0])return\"\";if(e.ccode===B._f)return l(\"following\",\"Following\");let{name:n,parentLeagueName:o,id:s,primaryId:d}=e,c=e.matches.every((e,t,a)=>e.tournamentStage===a[0].tournamentStage)?e.matches[0].tournamentStage:\"\";return(0,F.I)({translationMap:r,t:l,locale:i,leagueId:d||s,name:o",
+        "],u=(0,l.useId)(),h=function(e,t,a,l,i){let{ccode:n}=t,o=\"INT\"===n||n===B._f?\"\":n,s=(({group:e,country:t,includeRound:a,translationMapping:r,t:l,locale:i})=>{if(!e||!e.matches||!e.matches[0])return\"\";if(e.ccode===B._f)return l(\"following\",\"Following\");let{name:n,parentLeagueName:o,id:s,primaryId:d}=e,c=e.matches.every((e,t,a)=>e.tournamentStage===a[0].tournamentStage)?e.matches[0].tournamentStage:\"\";return(0,F.I)({translationMap:r,t:l,locale:i,leagueId:d||s,name:o||n,stage:c,",
+        "ationMapping:r,t:l,locale:i})=>{if(!e||!e.matches||!e.matches[0])return\"\";if(e.ccode===B._f)return l(\"following\",\"Following\");let{name:n,parentLeagueName:o,id:s,primaryId:d}=e,c=e.matches.every((e,t,a)=>e.tournamentStage===a[0].tournamentStage)?e.matches[0].tournamentStage:\"\";return(0,F.I)({translationMap:r,t:l,locale:i,leagueId:d||s,name:o||n,stage:c,includeRound:a,removePostfix:!1,country:t,isTranslationKeyRequired:!0})})({group:t,country:o,includeRound:!1,translationMappin",
+        "turn\"\";if(e.ccode===B._f)return l(\"following\",\"Following\");let{name:n,parentLeagueName:o,id:s,primaryId:d}=e,c=e.matches.every((e,t,a)=>e.tournamentStage===a[0].tournamentStage)?e.matches[0].tournamentStage:\"\";return(0,F.I)({translationMap:r,t:l,locale:i,leagueId:d||s,name:o||n,stage:c,includeRound:a,removePostfix:!1,country:t,isTranslationKeyRequired:!0})})({group:t,country:o,includeRound:!1,translationMapping:a,t:l,locale:i});return t.simpleLeague?(0,r.Y)(e5,{id:e,children:",
+        "isCollapsed:a,handleIndividualToggle:i,group:e,showWorldCupBackground:g,titleId:u})]})},e3=({count:e})=>{let{tPlural:t}=(0,c.Bd)(),a=1===e?`${e} match starts after midnight`:`${e} matches start after midnight`,l=t(\"matches_past_midnight\",{count:e},a);return(0,r.FD)(\"div\",{className:\"relative flex h-12 w-full items-center justify-center px-4 text-quickSilver\",children:[(0,r.Y)(\"span\",{\"aria-hidden\":\"true\",className:\"absolute inset-x-4 h-px bg-border\"}),(0,r.Y)(\"span\",{classNam"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/chunks/pages/index-6d01bb9507ff89a7.js",
+      "success": true,
+      "size": 397,
+      "references": [],
+      "contexts": []
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/w8-N4b8iiaKjlW4sp3dVL/_buildManifest.js",
+      "success": true,
+      "size": 23936,
+      "references": [
+        "/api/data/match/preview",
+        "/api/data/match/shotmap",
+        "/api/data/match/lineup"
+      ],
+      "contexts": [
+        "]/[[...slug]]-6645dae6dc05abee.js\"],\"/lineup-builder\":[d,l,c,i,q,b,r,sH,sR,sP,s,B,sz,F,sG,sJ,sK,sO,M,sQ,sV,sW,sX,\"static/chunks/pages/lineup-builder-ec945fba3c464a6c.js\"],\"/match/[matchId]/playbyplay\":[b,sY,sZ,s$,s7,\"static/chunks/pages/match/[matchId]/playbyplay-f905089190a15c62.js\"],\"/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/match/[matchId]/[tab]/[[...slug]]-793ade3cb5c1606c.js\"],\"/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/ma",
+        ",b,r,sH,sR,sP,s,B,sz,F,sG,sJ,sK,sO,M,sQ,sV,sW,sX,\"static/chunks/pages/lineup-builder-ec945fba3c464a6c.js\"],\"/match/[matchId]/playbyplay\":[b,sY,sZ,s$,s7,\"static/chunks/pages/match/[matchId]/playbyplay-f905089190a15c62.js\"],\"/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/match/[matchId]/[tab]/[[...slug]]-793ade3cb5c1606c.js\"],\"/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/match/[matchId]/[[...slug]]-630384784e0016df.js\"],\"/matches/[seo]/",
+        "tatic/chunks/pages/lineup-builder-ec945fba3c464a6c.js\"],\"/match/[matchId]/playbyplay\":[b,sY,sZ,s$,s7,\"static/chunks/pages/match/[matchId]/playbyplay-f905089190a15c62.js\"],\"/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/match/[matchId]/[tab]/[[...slug]]-793ade3cb5c1606c.js\"],\"/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/match/[matchId]/[[...slug]]-630384784e0016df.js\"],\"/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/page",
+        "/match/[matchId]/playbyplay\":[b,sY,sZ,s$,s7,\"static/chunks/pages/match/[matchId]/playbyplay-f905089190a15c62.js\"],\"/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/match/[matchId]/[tab]/[[...slug]]-793ade3cb5c1606c.js\"],\"/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/match/[matchId]/[[...slug]]-630384784e0016df.js\"],\"/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/matches/[seo]/[h2h]-b9e56141039b793c.js\"],\"/news\":[e,n,",
+        "/pages/match/[matchId]/playbyplay-f905089190a15c62.js\"],\"/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/match/[matchId]/[tab]/[[...slug]]-793ade3cb5c1606c.js\"],\"/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/match/[matchId]/[[...slug]]-630384784e0016df.js\"],\"/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/matches/[seo]/[h2h]-b9e56141039b793c.js\"],\"/news\":[e,n,i,g,s4,s,V,s3,s0,s1,\"static/chunks/pages/news-9370a42f6814",
+        "tab]/[[...slug]]\":[\"static/chunks/pages/match/[matchId]/[tab]/[[...slug]]-793ade3cb5c1606c.js\"],\"/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/match/[matchId]/[[...slug]]-630384784e0016df.js\"],\"/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/matches/[seo]/[h2h]-b9e56141039b793c.js\"],\"/news\":[e,n,i,g,s4,s,V,s3,s0,s1,\"static/chunks/pages/news-9370a42f68141377.js\"],\"/news/carousel\":[e,n,p,g,s6,\"static/chunks/pages/news/carousel-b",
+        "/[matchId]/[tab]/[[...slug]]-793ade3cb5c1606c.js\"],\"/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/match/[matchId]/[[...slug]]-630384784e0016df.js\"],\"/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/matches/[seo]/[h2h]-b9e56141039b793c.js\"],\"/news\":[e,n,i,g,s4,s,V,s3,s0,s1,\"static/chunks/pages/news-9370a42f68141377.js\"],\"/news/carousel\":[e,n,p,g,s6,\"static/chunks/pages/news/carousel-b7527286199ac9b2.js\"],\"/news/world/[id]/[[...s",
+        "]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/match/[matchId]/[[...slug]]-630384784e0016df.js\"],\"/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/matches/[seo]/[h2h]-b9e56141039b793c.js\"],\"/news\":[e,n,i,g,s4,s,V,s3,s0,s1,\"static/chunks/pages/news-9370a42f68141377.js\"],\"/news/carousel\":[e,n,p,g,s6,\"static/chunks/pages/news/carousel-b7527286199ac9b2.js\"],\"/news/world/[id]/[[...slug]]\":[e,n,g,r,D,S,\"static/chunks/pages/news/world/[id]/[[...slug]",
+        "nks/pages/oddstips-fffc57d1205ba5de.js\"],\"/players/[id]/[[...slug]]\":[d,l,p,q,Y,s2,s,t,Z,A,$,as,aa,\"static/chunks/pages/players/[id]/[[...slug]]-6b59ccc84090f619.js\"],\"/potm-vote/[matchId]\":[I,v,j,ss,sa,\"static/chunks/pages/potm-vote/[matchId]-8f78ceeb74cba4bb.js\"],\"/potm-vote/[matchId]/result\":[I,v,j,ss,sa,\"static/chunks/pages/potm-vote/[matchId]/result-f706502849cb350b.js\"],\"/profile\":[at,c,q,b,ae,H,ac,s,Z,an,\"static/chunks/pages/profile-cf445e7196604e6a.js\"],\"/pulse\":[t,\"s",
+        "/[[...slug]]\":[d,l,p,q,Y,s2,s,t,Z,A,$,as,aa,\"static/chunks/pages/players/[id]/[[...slug]]-6b59ccc84090f619.js\"],\"/potm-vote/[matchId]\":[I,v,j,ss,sa,\"static/chunks/pages/potm-vote/[matchId]-8f78ceeb74cba4bb.js\"],\"/potm-vote/[matchId]/result\":[I,v,j,ss,sa,\"static/chunks/pages/potm-vote/[matchId]/result-f706502849cb350b.js\"],\"/profile\":[at,c,q,b,ae,H,ac,s,Z,an,\"static/chunks/pages/profile-cf445e7196604e6a.js\"],\"/pulse\":[t,\"static/chunks/pages/pulse-91faf4e22f3dc7cc.js\"],\"/refere",
+        "\"static/chunks/pages/players/[id]/[[...slug]]-6b59ccc84090f619.js\"],\"/potm-vote/[matchId]\":[I,v,j,ss,sa,\"static/chunks/pages/potm-vote/[matchId]-8f78ceeb74cba4bb.js\"],\"/potm-vote/[matchId]/result\":[I,v,j,ss,sa,\"static/chunks/pages/potm-vote/[matchId]/result-f706502849cb350b.js\"],\"/profile\":[at,c,q,b,ae,H,ac,s,Z,an,\"static/chunks/pages/profile-cf445e7196604e6a.js\"],\"/pulse\":[t,\"static/chunks/pages/pulse-91faf4e22f3dc7cc.js\"],\"/referees/[id]/[[...slug]]\":[d,l,Y,ai,s,t,$,ad,\"sta",
+        ".js\"],\"/potm-vote/[matchId]\":[I,v,j,ss,sa,\"static/chunks/pages/potm-vote/[matchId]-8f78ceeb74cba4bb.js\"],\"/potm-vote/[matchId]/result\":[I,v,j,ss,sa,\"static/chunks/pages/potm-vote/[matchId]/result-f706502849cb350b.js\"],\"/profile\":[at,c,q,b,ae,H,ac,s,Z,an,\"static/chunks/pages/profile-cf445e7196604e6a.js\"],\"/pulse\":[t,\"static/chunks/pages/pulse-91faf4e22f3dc7cc.js\"],\"/referees/[id]/[[...slug]]\":[d,l,Y,ai,s,t,$,ad,\"static/chunks/pages/referees/[id]/[[...slug]]-50985180f6eb4a4f.js",
+        "sn,si,sd,\"static/chunks/pages/rumours-2c465aacfd683a21.js\"],\"/stadium/league/[leagueId]\":[m,E,\"static/chunks/pages/stadium/league/[leagueId]-60e60978298c4900.js\"],\"/stadium/match/[matchId]\":[m,E,\"static/chunks/pages/stadium/match/[matchId]-994196b0d116485d.js\"],\"/stadium/simple/[id]\":[m,\"static/chunks/pages/stadium/simple/[id]-ef75e375ab052731.js\"],\"/stadium/[id]\":[m,E,\"static/chunks/pages/stadium/[id]-6134a432b0d34518.js\"],\"/studio\":[\"static/chunks/pages/studio-0c0ce1c5dc4f1",
+        "a21.js\"],\"/stadium/league/[leagueId]\":[m,E,\"static/chunks/pages/stadium/league/[leagueId]-60e60978298c4900.js\"],\"/stadium/match/[matchId]\":[m,E,\"static/chunks/pages/stadium/match/[matchId]-994196b0d116485d.js\"],\"/stadium/simple/[id]\":[m,\"static/chunks/pages/stadium/simple/[id]-ef75e375ab052731.js\"],\"/stadium/[id]\":[m,E,\"static/chunks/pages/stadium/[id]-6134a432b0d34518.js\"],\"/studio\":[\"static/chunks/pages/studio-0c0ce1c5dc4f116d.js\"],\"/teams/[id]/synccalendar/[[...slug]]\":[s,",
+        "0650c56c9c73.js\"],\"/[lng]/lineup-builder\":[d,l,c,i,q,b,r,sH,sR,sP,s,B,sz,F,sG,sJ,sK,sO,M,sQ,sV,sW,sX,\"static/chunks/pages/[lng]/lineup-builder-a3537aa820204907.js\"],\"/[lng]/match/[matchId]/playbyplay\":[b,sY,sZ,s$,s7,\"static/chunks/pages/[lng]/match/[matchId]/playbyplay-34e25562edeb9063.js\"],\"/[lng]/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/[lng]/match/[matchId]/[tab]/[[...slug]]-0776c2fa5de2cf4b.js\"],\"/[lng]/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q",
+        "sz,F,sG,sJ,sK,sO,M,sQ,sV,sW,sX,\"static/chunks/pages/[lng]/lineup-builder-a3537aa820204907.js\"],\"/[lng]/match/[matchId]/playbyplay\":[b,sY,sZ,s$,s7,\"static/chunks/pages/[lng]/match/[matchId]/playbyplay-34e25562edeb9063.js\"],\"/[lng]/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/[lng]/match/[matchId]/[tab]/[[...slug]]-0776c2fa5de2cf4b.js\"],\"/[lng]/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/[lng]/match/[matchId]/[[...slug]]-76dcd3068d4482",
+        "/lineup-builder-a3537aa820204907.js\"],\"/[lng]/match/[matchId]/playbyplay\":[b,sY,sZ,s$,s7,\"static/chunks/pages/[lng]/match/[matchId]/playbyplay-34e25562edeb9063.js\"],\"/[lng]/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/[lng]/match/[matchId]/[tab]/[[...slug]]-0776c2fa5de2cf4b.js\"],\"/[lng]/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/[lng]/match/[matchId]/[[...slug]]-76dcd3068d44829e.js\"],\"/[lng]/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A",
+        "laybyplay\":[b,sY,sZ,s$,s7,\"static/chunks/pages/[lng]/match/[matchId]/playbyplay-34e25562edeb9063.js\"],\"/[lng]/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/[lng]/match/[matchId]/[tab]/[[...slug]]-0776c2fa5de2cf4b.js\"],\"/[lng]/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/[lng]/match/[matchId]/[[...slug]]-76dcd3068d44829e.js\"],\"/[lng]/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/[lng]/matches/[seo]/[h2h]-4f434475d50",
+        "hId]/playbyplay-34e25562edeb9063.js\"],\"/[lng]/match/[matchId]/[tab]/[[...slug]]\":[\"static/chunks/pages/[lng]/match/[matchId]/[tab]/[[...slug]]-0776c2fa5de2cf4b.js\"],\"/[lng]/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/[lng]/match/[matchId]/[[...slug]]-76dcd3068d44829e.js\"],\"/[lng]/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/[lng]/matches/[seo]/[h2h]-4f434475d5041ce2.js\"],\"/[lng]/news\":[e,n,i,g,s4,s,V,s3,s0,s1,\"static/chunks",
+        "[\"static/chunks/pages/[lng]/match/[matchId]/[tab]/[[...slug]]-0776c2fa5de2cf4b.js\"],\"/[lng]/match/[matchId]/[[...slug]]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/[lng]/match/[matchId]/[[...slug]]-76dcd3068d44829e.js\"],\"/[lng]/matches/[seo]/[h2h]\":[n,b,J,s,t,B,o,u,K,A,O,Q,\"static/chunks/pages/[lng]/matches/[seo]/[h2h]-4f434475d5041ce2.js\"],\"/[lng]/news\":[e,n,i,g,s4,s,V,s3,s0,s1,\"static/chunks/pages/[lng]/news-467bcbbf94dd395b.js\"],\"/[lng]/news/carousel\":[e,n,p,g,s6,\"stati"
+      ]
+    },
+    {
+      "url": "https://static.fotmob.com/_next/static/w8-N4b8iiaKjlW4sp3dVL/_ssgManifest.js",
+      "success": true,
+      "size": 103,
+      "references": [],
+      "contexts": []
+    }
+  ],
+  "allReferences": [
+    "/api/data/allLeagues",
+    "/api/data/match-score",
+    "/api/data/matches",
+    "https://nextjs.org/docs/messages/invalid-multi-match",
+    "/api/data/matchDetails",
+    "/api/data/leagueDataForMatch?",
+    "/api/data/matchup?id=",
+    "/api/dataprovider/leagues",
+    "https://match.adsrvr.org/track/rid?ttd_pid=i19tfxw&fmt=json",
+    "https://images.fotmob.com/image_resources/logo/leaguelogo/${t?",
+    "/api/data/audio-matches",
+    "/api/data/match/preview",
+    "/api/data/match/shotmap",
+    "/api/data/match/lineup"
+  ]
+}
