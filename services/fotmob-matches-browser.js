@@ -3,6 +3,27 @@ import puppeteer from 'puppeteer';
 
 const FOTMOB_HOME = 'https://www.fotmob.com/';
 
+// Reuse Chromium between requests.
+let browserPromise = null;
+
+async function getBrowser() {
+    if (!browserPromise) {
+        browserPromise = puppeteer.launch({
+            headless: true,
+            args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',
+            ],
+        }).catch(error => {
+            browserPromise = null;
+            throw error;
+        });
+    }
+
+    return browserPromise;
+}
+
 function isMatchesResponse(response, date) {
     try {
         const url = new URL(response.url());
@@ -43,40 +64,48 @@ export async function fetchFotMobMatches({
     ccode3 = 'ZAF',
     includeNextDayLateNight = true,
 }) {
-    let browser;
+    let page;
+
+    const startedAt = Date.now();
 
     try {
         console.log('\n⚽ FETCHING FOTMOB MATCHES');
         console.log('📅 DATE:', date);
-        console.log('🌍 TIMEZONE:', timezone);
-        console.log('🌎 COUNTRY:', ccode3);
 
-        browser = await puppeteer.launch({
-            headless: true,
-            args: [
-                '--no-sandbox',
-                '--disable-setuid-sandbox',
-            ],
-        });
+        const browser = await getBrowser();
 
-        const page = await browser.newPage();
+        page = await browser.newPage();
 
         await page.setViewport({
-            width: 1366,
-            height: 900,
+            width: 1280,
+            height: 800,
         });
 
-        // Make the browser use the requested timezone.
         await page.emulateTimezone(timezone);
 
-        // Use South African browser language preferences.
         await page.setExtraHTTPHeaders({
             'Accept-Language': 'en-ZA,en;q=0.9',
         });
 
+        // Block resources that are unnecessary for match data.
+        await page.setRequestInterception(true);
+
+        page.on('request', request => {
+            const type = request.resourceType();
+
+            if (
+                ['image', 'font', 'media', 'stylesheet'].includes(type)
+            ) {
+                request.abort().catch(() => { });
+                return;
+            }
+
+            request.continue().catch(() => { });
+        });
+
         page.on('request', request => {
             if (request.url().includes('/api/data/matches')) {
-                console.log('\n🌐 MATCH REQUEST:', {
+                console.log('🌐 MATCH REQUEST:', {
                     url: request.url(),
                     hasXMas: Boolean(
                         request.headers()['x-mas']
@@ -87,7 +116,7 @@ export async function fetchFotMobMatches({
 
         page.on('response', response => {
             if (response.url().includes('/api/data/matches')) {
-                console.log('\n📥 MATCH RESPONSE:', {
+                console.log('📥 MATCH RESPONSE:', {
                     status: response.status(),
                     url: response.url(),
                 });
@@ -98,21 +127,20 @@ export async function fetchFotMobMatches({
             console.log('❌ PAGE ERROR:', error.message);
         });
 
-        page.on('requestfailed', request => {
-            console.log('⚠️ REQUEST FAILED:', {
-                url: request.url(),
-                error: request.failure()?.errorText,
-            });
-        });
-
-        // Open FotMob directly on the requested date.
+        // Include ALL requested parameters in the initial URL.
         const targetUrl = new URL(FOTMOB_HOME);
 
         targetUrl.searchParams.set('date', date);
+        targetUrl.searchParams.set('timezone', timezone);
+        targetUrl.searchParams.set('ccode3', ccode3);
+        targetUrl.searchParams.set(
+            'includeNextDayLateNight',
+            String(includeNextDayLateNight)
+        );
 
-        console.log('\n🌍 OPENING:', targetUrl.toString());
+        console.log('🌍 OPENING:', targetUrl.toString());
 
-        // Register the response listener before navigation.
+        // Register listener before navigation.
         const matchesPromise = page.waitForResponse(
             response => isMatchesResponse(response, date),
             { timeout: 60000 }
@@ -125,28 +153,28 @@ export async function fetchFotMobMatches({
 
         console.log('✅ FOTMOB PAGE LOADED');
 
-        // Wait for FotMob's own frontend to produce the
-        // authenticated response for the requested date.
+        // Wait for the authenticated native response.
         const matchesResponse = await matchesPromise;
 
         const result = await readMatchesResponse(matchesResponse);
 
+        const elapsed = ((Date.now() - startedAt) / 1000).toFixed(2);
+
         console.log('\n✅ MATCHES CAPTURED');
-        console.log('📅 DATE:', date);
         console.log('🏆 LEAGUES:', result.totalLeagues);
         console.log('⚽ MATCHES:', result.totalMatches);
-        console.log('🔗 SOURCE:', matchesResponse.url());
+        console.log('⏱️ TOTAL TIME:', `${elapsed}s`);
 
         return {
             success: true,
             requestedDate: date,
             loadedDate: date,
             timezone,
-            ccode3,
             sourceUrl: matchesResponse.url(),
             leagues: result.leagues,
             totalLeagues: result.totalLeagues,
             totalMatches: result.totalMatches,
+            elapsedSeconds: Number(elapsed),
         };
 
     } catch (error) {
@@ -154,9 +182,8 @@ export async function fetchFotMobMatches({
         throw error;
 
     } finally {
-        if (browser) {
-            await browser.close();
-            console.log('\n🔒 BROWSER CLOSED');
+        if (page && !page.isClosed()) {
+            await page.close().catch(() => { });
         }
     }
 }
