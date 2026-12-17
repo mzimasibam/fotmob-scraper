@@ -1,3 +1,6 @@
-2026/12/17-04:12:35.835 ad0d Reusing MANIFEST /home/joker/MyProjects/fotmob-scraper/.pw-fotmob-profile/Default/Session Storage/MANIFEST-000001
-2026/12/17-04:12:35.835 ad0d Recovering log #3
-2026/12/17-04:12:35.836 ad0d Reusing old log /home/joker/MyProjects/fotmob-scraper/.pw-fotmob-profile/Default/Session Storage/000003.log 
+2026/12/18-00:10:49.121 13f69 Reusing MANIFEST /home/joker/MyProjects/fotmob-scraper/.pw-fotmob-profile/Default/Session Storage/MANIFEST-000001
+2026/12/18-00:10:49.122 13f69 Recovering log #3
+2026/12/18-00:10:49.123 13f69 Reusing old log /home/joker/MyProjects/fotmob-scraper/.pw-fotmob-profile/Default/Session Storage/000003.log 
+2026/12/18-00:10:55.809 13f69 Level-0 table #5: started
+2026/12/18-00:10:55.813 13f69 Level-0 table #5: 14752 bytes OK
+2026/12/18-00:10:55.814 13f69 Delete type=0 #3

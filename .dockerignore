@@ -1,0 +1,6 @@
+node_modules
+.git
+.pw-fotmob-profile
+.env
+.env.*
+npm-debug.log
