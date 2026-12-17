@@ -4,6 +4,9 @@ import { chromium } from 'playwright';
 const FOTMOB_ORIGIN = 'https://www.fotmob.com/en-GB';
 const FOTMOB_API_BASE = 'https://www.fotmob.com/api/data/matches';
 const DEFAULT_USER_DATA_DIR = path.resolve(process.cwd(), '.pw-fotmob-profile');
+const DESKTOP_UA =
+  process.env.FOTMOB_USER_AGENT ||
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 let contextPromise;
 let queueChain = Promise.resolve();
@@ -73,6 +76,13 @@ function attachPageHooks(page) {
 
   page.on('requestfailed', (request) => {
     const url = request.url();
+    const failure = request.failure();
+    if (url.includes('/api/data/matches')) {
+      console.warn(
+        `[PW matches-requestfailed] ${url} -> ${failure?.errorText || 'unknown'}`
+      );
+      return;
+    }
     if (
       url.includes('doubleclick.net') ||
       url.includes('googlesyndication.com') ||
@@ -80,11 +90,11 @@ function attachPageHooks(page) {
       url.includes('google.com/measurement') ||
       url.includes('challenges.cloudflare.com') ||
       url.includes('awsapprunner.com') ||
-      url.includes('images.fotmob.com')
+      url.includes('images.fotmob.com') ||
+      url.includes('requestmetrics.com')
     ) {
       return;
     }
-    const failure = request.failure();
     console.warn(
       `[PW requestfailed] ${request.method()} ${url} -> ${failure?.errorText || 'failed'}`
     );
@@ -103,15 +113,27 @@ function attachPageHooks(page) {
     }
   });
 
-  // Intercept 200 responses from `/api/data/matches` and cache by `date` param
+  // Intercept `/api/data/matches` responses and cache 200 payloads by `date` param
   page.on('response', async (response) => {
     try {
       const urlStr = response.url();
       if (!urlStr.includes('/api/data/matches')) return;
-      if (response.status() !== 200) return;
 
+      const status = response.status();
       const parsedUrl = new URL(urlStr);
       const dateParam = parsedUrl.searchParams.get('date');
+
+      if (status !== 200) {
+        const snippet = await response
+          .text()
+          .then((t) => t.slice(0, 200).replace(/\s+/g, ' '))
+          .catch(() => '');
+        console.warn(
+          `⚠️ /api/data/matches status=${status} date=${dateParam} body="${snippet}"`
+        );
+        return;
+      }
+
       if (!dateParam) return;
 
       const json = await response.json().catch(() => null);
@@ -133,22 +155,51 @@ async function getPersistentContext(timezone = 'Africa/Johannesburg') {
     const userDataDir = process.env.FOTMOB_USER_DATA_DIR || DEFAULT_USER_DATA_DIR;
     const headless = process.env.FOTMOB_HEADLESS !== 'false';
     const channel = process.env.FOTMOB_BROWSER_CHANNEL || undefined;
+    const proxyServer = process.env.FOTMOB_PROXY_SERVER || undefined;
 
     contextPromise = chromium
       .launchPersistentContext(userDataDir, {
         headless,
         ...(channel ? { channel } : {}),
+        ...(proxyServer
+          ? {
+            proxy: {
+              server: proxyServer,
+              ...(process.env.FOTMOB_PROXY_USERNAME
+                ? { username: process.env.FOTMOB_PROXY_USERNAME }
+                : {}),
+              ...(process.env.FOTMOB_PROXY_PASSWORD
+                ? { password: process.env.FOTMOB_PROXY_PASSWORD }
+                : {}),
+            },
+          }
+          : {}),
+        userAgent: DESKTOP_UA,
+        viewport: { width: 1366, height: 768 },
         args: [
           '--no-sandbox',
           '--disable-setuid-sandbox',
           '--disable-dev-shm-usage',
-          '--disable-gpu',
           '--disable-blink-features=AutomationControlled',
+          '--lang=en-GB,en',
         ],
         locale: 'en-GB',
         timezoneId: timezone,
       })
       .then(async (ctx) => {
+        await ctx.addInitScript(() => {
+          Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+          Object.defineProperty(navigator, 'languages', {
+            get: () => ['en-GB', 'en-US', 'en'],
+          });
+          Object.defineProperty(navigator, 'plugins', {
+            get: () => [1, 2, 3, 4, 5],
+          });
+          if (!window.chrome) {
+            window.chrome = { runtime: {} };
+          }
+        });
+
         const cookies = parseCookieHeader(process.env.FOTMOB_COOKIE);
         if (cookies.length > 0) {
           await ctx.addCookies(cookies).catch(() => { });
@@ -231,43 +282,6 @@ function waitForInterceptedDate(page, dateStr, timeoutMs = 4000) {
   });
 }
 
-async function fetchViaEnvHeaders(params) {
-  if (!process.env.FOTMOB_COOKIE && !process.env.FOTMOB_X_MAS) {
-    return null;
-  }
-
-  const url = `${FOTMOB_API_BASE}?${params.toString()}`;
-  const headers = {
-    accept: '*/*',
-    'accept-language': 'en-US,en;q=0.9',
-    referer: FOTMOB_ORIGIN,
-    'sec-fetch-dest': 'empty',
-    'sec-fetch-mode': 'cors',
-    'sec-fetch-site': 'same-origin',
-    'user-agent':
-      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
-  };
-
-  if (process.env.FOTMOB_COOKIE) {
-    headers.cookie = process.env.FOTMOB_COOKIE;
-  }
-  if (process.env.FOTMOB_X_MAS) {
-    headers['x-mas'] = process.env.FOTMOB_X_MAS;
-  }
-
-  console.log('🛟 Falling back to .env headers for FotMob request...');
-  const res = await fetch(url, { method: 'GET', headers });
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(
-      `Fallback request failed with ${res.status} ${res.statusText}: ${body.slice(0, 300)}`
-    );
-  }
-
-  const data = await res.json();
-  return summarizeMatchesPayload(data);
-}
-
 export async function fetchFotMobMatches({
   date,
   timezone = 'Africa/Johannesburg',
@@ -316,7 +330,6 @@ export async function fetchFotMobMatches({
       try {
         const parsed = JSON.parse(el.textContent);
         const pageProps = parsed?.props?.pageProps;
-        // FotMob typically nests SSR match data inside pageProps.matches or pageProps.fallback
         if (pageProps?.matches?.leagues) return pageProps.matches;
         if (pageProps?.leagues) return pageProps;
 
