@@ -1,290 +1,288 @@
+import path from 'node:path';
+import { chromium } from 'playwright';
 
-import puppeteer from 'puppeteer';
+const FOTMOB_ORIGIN = 'https://www.fotmob.com/en-GB';
+const FOTMOB_API_BASE = 'https://www.fotmob.com/api/data/matches';
+const DEFAULT_USER_DATA_DIR = path.resolve(process.cwd(), '.pw-fotmob-profile');
 
-const FOTMOB_HOME = 'https://www.fotmob.com/';
+let contextPromise;
+let queueChain = Promise.resolve();
+const wiredPages = new WeakSet();
 
-const CACHE_TTL = 55 * 1000;
-const RESPONSE_TIMEOUT = 60000;
-
-let browserPromise = null;
-let pagePromise = null;
-
-// Prevent concurrent requests from using the same page.
-let requestQueue = Promise.resolve();
-
-// Cache successful responses.
-const matchesCache = new Map();
-
-async function getBrowser() {
-    if (!browserPromise) {
-        browserPromise = puppeteer.launch({
-            headless: true,
-            args: [
-                '--no-sandbox',
-                '--disable-setuid-sandbox',
-                '--disable-dev-shm-usage',
-            ],
-        }).then(browser => {
-            console.log('🚀 Chromium started');
-
-            browser.on('disconnected', () => {
-                console.log('⚠️ Chromium disconnected');
-
-                browserPromise = null;
-                pagePromise = null;
-            });
-
-            return browser;
-        }).catch(error => {
-            browserPromise = null;
-            throw error;
-        });
-    }
-
-    return browserPromise;
+function enqueue(task) {
+  const next = queueChain.then(task, task);
+  queueChain = next.catch(() => { });
+  return next;
 }
 
-async function createPage() {
-    const browser = await getBrowser();
-    const page = await browser.newPage();
+/**
+ * Parses a raw "k1=v1; k2=v2" cookie string into Playwright cookie objects
+ * scoped to .fotmob.com.
+ */
+function parseCookieHeader(cookieHeader) {
+  if (!cookieHeader || typeof cookieHeader !== 'string') return [];
 
-    await page.setViewport({
-        width: 1280,
-        height: 800,
-    });
-
-    await page.setRequestInterception(true);
-
-    // Configure interception only once per page.
-    page.on('request', request => {
-        const type = request.resourceType();
-
-        if (
-            ['image', 'font', 'media', 'stylesheet'].includes(type)
-        ) {
-            request.abort().catch(() => { });
-            return;
-        }
-
-        request.continue().catch(() => { });
-    });
-
-    page.on('request', request => {
-        if (request.url().includes('/api/data/matches')) {
-            console.log('🌐 MATCH REQUEST:', {
-                hasXMas: Boolean(request.headers()['x-mas']),
-                url: request.url(),
-            });
-        }
-    });
-
-    page.on('response', response => {
-        if (response.url().includes('/api/data/matches')) {
-            console.log('📥 MATCH RESPONSE:', {
-                status: response.status(),
-                url: response.url(),
-            });
-        }
-    });
-
-    page.on('pageerror', error => {
-        console.log('❌ PAGE ERROR:', error.message);
-    });
-
-    return page;
+  return cookieHeader
+    .split(';')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((pair) => {
+      const eqIdx = pair.indexOf('=');
+      if (eqIdx === -1) return null;
+      const name = pair.slice(0, eqIdx).trim();
+      const value = pair.slice(eqIdx + 1).trim();
+      if (!name) return null;
+      return {
+        name,
+        value,
+        domain: '.fotmob.com',
+        path: '/',
+      };
+    })
+    .filter(Boolean);
 }
 
-async function getPage() {
-    if (!pagePromise) {
-        pagePromise = createPage().catch(error => {
-            pagePromise = null;
-            throw error;
-        });
+function attachPageDiagnostics(page) {
+  if (wiredPages.has(page)) return;
+  wiredPages.add(page);
+
+  page.on('console', (msg) => {
+    const type = msg.type();
+    const text = msg.text();
+    if (type === 'error' || type === 'warning') {
+      console.log(`[PW console:${type}] ${text}`);
     }
+  });
 
-    const page = await pagePromise;
+  page.on('pageerror', (err) => {
+    console.error('[PW pageerror]', err?.message || err);
+  });
 
-    if (page.isClosed()) {
-        pagePromise = null;
-        return getPage();
+  page.on('requestfailed', (request) => {
+    const url = request.url();
+    // Skip noisy ad/analytics/challenge subresource failures
+    if (
+      url.includes('doubleclick.net') ||
+      url.includes('googlesyndication.com') ||
+      url.includes('google-analytics.com') ||
+      url.includes('google.com/measurement') ||
+      url.includes('challenges.cloudflare.com') ||
+      url.includes('awsapprunner.com')
+    ) {
+      return;
     }
-
-    return page;
-}
-
-function isMatchesResponse(response, date) {
-    try {
-        const url = new URL(response.url());
-
-        return (
-            url.pathname === '/api/data/matches' &&
-            url.searchParams.get('date') === date &&
-            response.status() === 200
-        );
-    } catch {
-        return false;
-    }
-}
-
-async function readMatchesResponse(response) {
-    const data = await response.json();
-
-    if (!Array.isArray(data.leagues)) {
-        throw new Error('Invalid FotMob matches response');
-    }
-
-    const totalMatches = data.leagues.reduce(
-        (total, league) =>
-            total + (league.matches?.length || 0),
-        0
+    const failure = request.failure();
+    console.warn(
+      `[PW requestfailed] ${request.method()} ${url} -> ${failure?.errorText || 'failed'}`
     );
+  });
+}
+
+async function getPersistentContext(timezone = 'Africa/Johannesburg') {
+  if (!contextPromise) {
+    const userDataDir = process.env.FOTMOB_USER_DATA_DIR || DEFAULT_USER_DATA_DIR;
+    const headless = process.env.FOTMOB_HEADLESS !== 'false';
+    const channel = process.env.FOTMOB_BROWSER_CHANNEL || undefined;
+
+    contextPromise = chromium
+      .launchPersistentContext(userDataDir, {
+        headless,
+        ...(channel ? { channel } : {}),
+        args: [
+          '--no-sandbox',
+          '--disable-setuid-sandbox',
+          '--disable-blink-features=AutomationControlled',
+        ],
+        locale: 'en-GB',
+        timezoneId: timezone,
+      })
+      .then(async (ctx) => {
+        // Seed cookies from FOTMOB_COOKIE if provided in .env
+        const cookies = parseCookieHeader(process.env.FOTMOB_COOKIE);
+        if (cookies.length > 0) {
+          await ctx.addCookies(cookies).catch(() => { });
+        }
+        return ctx;
+      })
+      .catch((err) => {
+        contextPromise = null;
+        throw err;
+      });
+  }
+
+  return contextPromise;
+}
+
+export async function closeFotMobContext() {
+  if (!contextPromise) return;
+  const ctx = await contextPromise.catch(() => null);
+  contextPromise = null;
+  if (ctx) {
+    await ctx.close().catch(() => { });
+  }
+}
+
+function summarizeMatchesPayload(data) {
+  const leagues = Array.isArray(data?.leagues) ? data.leagues : [];
+  let totalMatches = 0;
+
+  const formattedLeagues = leagues.map((league) => {
+    const matches = Array.isArray(league?.matches) ? league.matches : [];
+    totalMatches += matches.length;
 
     return {
-        leagues: data.leagues,
-        totalLeagues: data.leagues.length,
-        totalMatches,
+      id: league.id ?? null,
+      name: league.name ?? 'Unknown League',
+      ccode: league.ccode ?? null,
+      matchCount: matches.length,
+      matches: matches.map((m) => ({
+        id: m.id ?? null,
+        home: m.home?.name ?? null,
+        away: m.away?.name ?? null,
+        status: m.status?.reason?.short ?? m.status?.utcTime ?? null,
+        time: m.status?.utcTime ?? null,
+      })),
     };
+  });
+
+  return {
+    totalLeagues: formattedLeagues.length,
+    totalMatches,
+    leagues: formattedLeagues,
+    raw: data,
+  };
 }
 
-function getCacheKey({
-    date,
-    timezone,
-    ccode3,
-    includeNextDayLateNight,
-}) {
-    return JSON.stringify({
-        date,
-        timezone,
-        ccode3,
-        includeNextDayLateNight,
-    });
-}
+/**
+ * Direct Node fetch fallback using .env headers (FOTMOB_COOKIE / FOTMOB_X_MAS)
+ * when headless Turnstile blocks the browser request.
+ */
+async function fetchViaEnvHeaders(params) {
+  if (!process.env.FOTMOB_COOKIE && !process.env.FOTMOB_X_MAS) {
+    return null;
+  }
 
-async function fetchMatches({
-    date,
-    timezone,
-    ccode3,
-    includeNextDayLateNight,
-}) {
-    const startedAt = Date.now();
+  const url = `${FOTMOB_API_BASE}?${params.toString()}`;
+  const headers = {
+    accept: '*/*',
+    'accept-language': 'en-US,en;q=0.9',
+    referer: FOTMOB_ORIGIN,
+    'sec-fetch-dest': 'empty',
+    'sec-fetch-mode': 'cors',
+    'sec-fetch-site': 'same-origin',
+    'user-agent':
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
+  };
 
-    console.log('\n⚽ FETCHING FOTMOB MATCHES');
-    console.log('📅 DATE:', date);
+  if (process.env.FOTMOB_COOKIE) {
+    headers.cookie = process.env.FOTMOB_COOKIE;
+  }
+  if (process.env.FOTMOB_X_MAS) {
+    headers['x-mas'] = process.env.FOTMOB_X_MAS;
+  }
 
-    const page = await getPage();
-
-    await page.emulateTimezone(timezone);
-
-    await page.setExtraHTTPHeaders({
-        'Accept-Language': 'en-ZA,en;q=0.9',
-    });
-
-    const targetUrl = new URL(FOTMOB_HOME);
-
-    targetUrl.searchParams.set('date', date);
-    targetUrl.searchParams.set('timezone', timezone);
-    targetUrl.searchParams.set('ccode3', ccode3);
-    targetUrl.searchParams.set(
-        'includeNextDayLateNight',
-        String(includeNextDayLateNight)
+  console.log('🛟 Falling back to .env headers for FotMob request...');
+  const res = await fetch(url, { method: 'GET', headers });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(
+      `Fallback request failed with ${res.status} ${res.statusText}: ${body.slice(0, 300)}`
     );
+  }
 
-    console.log('🌍 OPENING:', targetUrl.toString());
-
-    // Start listening before navigation.
-    const matchesPromise = page.waitForResponse(
-        response => isMatchesResponse(response, date),
-        { timeout: RESPONSE_TIMEOUT }
-    );
-
-    try {
-        await page.goto(targetUrl.toString(), {
-            waitUntil: 'domcontentloaded',
-            timeout: RESPONSE_TIMEOUT,
-        });
-    } catch (error) {
-        // Prevent an unhandled rejection if navigation fails.
-        matchesPromise.catch(() => { });
-        throw error;
-    }
-
-    console.log('✅ FOTMOB PAGE LOADED');
-
-    const matchesResponse = await matchesPromise;
-    const result = await readMatchesResponse(matchesResponse);
-
-    const elapsed = (
-        (Date.now() - startedAt) / 1000
-    ).toFixed(2);
-
-    console.log('\n✅ MATCHES CAPTURED');
-    console.log('🏆 LEAGUES:', result.totalLeagues);
-    console.log('⚽ MATCHES:', result.totalMatches);
-    console.log('⏱️ TOTAL TIME:', `${elapsed}s`);
-
-    return {
-        success: true,
-        requestedDate: date,
-        loadedDate: date,
-        timezone,
-        sourceUrl: matchesResponse.url(),
-        leagues: result.leagues,
-        totalLeagues: result.totalLeagues,
-        totalMatches: result.totalMatches,
-        elapsedSeconds: Number(elapsed),
-        cached: false,
-    };
+  const data = await res.json();
+  return summarizeMatchesPayload(data);
 }
 
 export async function fetchFotMobMatches({
-    date,
-    timezone = 'Africa/Johannesburg',
-    ccode3 = 'ZAF',
-    includeNextDayLateNight = true,
+  date,
+  timezone = 'Africa/Johannesburg',
+  ccode3 = 'ZAF',
+  includeNextDayLateNight = true,
 }) {
-    const options = {
-        date,
-        timezone,
-        ccode3,
-        includeNextDayLateNight,
-    };
+  const params = new URLSearchParams({
+    date: String(date),
+    timezone: String(timezone),
+    ccode3: String(ccode3),
+    includeNextDayLateNight: String(Boolean(includeNextDayLateNight)),
+  });
 
-    // Serialize all requests using the shared browser page.
-    const currentRequest = requestQueue.then(async () => {
-        const cacheKey = getCacheKey(options);
-        const cached = matchesCache.get(cacheKey);
+  const apiPath = `/api/data/matches?${params.toString()}`;
 
-        if (
-            cached &&
-            Date.now() - cached.timestamp < CACHE_TTL
-        ) {
-            console.log('⚡ MATCHES CACHE HIT:', date);
+  return enqueue(async () => {
+    try {
+      const context = await getPersistentContext(timezone);
+      const page = context.pages()[0] || (await context.newPage());
+      attachPageDiagnostics(page);
 
-            return {
-                ...cached.result,
-                elapsedSeconds: 0,
-                cached: true,
-            };
-        }
-
-        const result = await fetchMatches(options);
-
-        matchesCache.set(cacheKey, {
-            timestamp: Date.now(),
-            result,
+      if (!page.url().startsWith('https://www.fotmob.com')) {
+        await page.goto(FOTMOB_ORIGIN, {
+          waitUntil: 'domcontentloaded',
+          timeout: 30000,
         });
+        // Brief pause so page scripts & Turnstile can initialize
+        await page.waitForTimeout(2500);
+      }
 
-        // Keep the cache small.
-        if (matchesCache.size > 5) {
-            const oldestKey = matchesCache.keys().next().value;
-            matchesCache.delete(oldestKey);
-        }
+      const result = await page.evaluate(async (targetPath) => {
+        const res = await fetch(targetPath, {
+          headers: {
+            accept: '*/*',
+            'accept-language': 'en-US,en;q=0.9',
+          },
+        });
+        const text = await res.text();
+        return {
+          status: res.status,
+          statusText: res.statusText,
+          body: text,
+        };
+      }, apiPath);
 
-        return result;
+      if (result.status === 200) {
+        const data = JSON.parse(result.body);
+        return summarizeMatchesPayload(data);
+      }
+
+      const errMsg = `FotMob returned ${result.status} ${result.statusText}: ${result.body.slice(0, 300)}`;
+      if (result.status === 403 || result.body.includes('TURNSTILE_SILENT')) {
+        const fallbackResult = await fetchViaEnvHeaders(params);
+        if (fallbackResult) return fallbackResult;
+      }
+      throw new Error(errMsg);
+    } catch (err) {
+      const fallbackResult = await fetchViaEnvHeaders(params).catch(() => null);
+      if (fallbackResult) return fallbackResult;
+      throw err;
+    }
+  });
+
+  /**
+ * Blocks ad/analytics/tracking hosts so pages load faster and don't spam
+ * ERR_ABORTED / FedCM / ad-traffic logs.
+ */
+  async function installNoiseFilter(page) {
+    if (page.__fotmobNoiseFilterInstalled) return;
+    page.__fotmobNoiseFilterInstalled = true;
+
+    const blockedHosts = [
+      'google-analytics.com',
+      'googletagmanager.com',
+      'doubleclick.net',
+      'googlesyndication.com',
+      'adtrafficquality.google',
+      'google.com/measurement',
+      'hotjar.com',
+      'awsapprunner.com',
+    ];
+
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (blockedHosts.some((host) => url.includes(host))) {
+        return route.abort();
+      }
+      return route.continue();
     });
+  }
 
-    // Keep the queue usable even if one request fails.
-    requestQueue = currentRequest.catch(() => { });
-
-    return currentRequest;
 }
