@@ -7,7 +7,11 @@ const DEFAULT_USER_DATA_DIR = path.resolve(process.cwd(), '.pw-fotmob-profile');
 
 let contextPromise;
 let queueChain = Promise.resolve();
+let latestCapturedXMas = null;
+
+// Per-page state stored in WeakMaps so listeners/interceptors attach once per Page
 const wiredPages = new WeakSet();
+const pageInterceptedPayloads = new WeakMap();
 
 function enqueue(task) {
   const next = queueChain.then(task, task);
@@ -15,10 +19,6 @@ function enqueue(task) {
   return next;
 }
 
-/**
- * Parses a raw "k1=v1; k2=v2" cookie string into Playwright cookie objects
- * scoped to .fotmob.com.
- */
 function parseCookieHeader(cookieHeader) {
   if (!cookieHeader || typeof cookieHeader !== 'string') return [];
 
@@ -42,7 +42,20 @@ function parseCookieHeader(cookieHeader) {
     .filter(Boolean);
 }
 
-function attachPageDiagnostics(page) {
+function getDateStore(page) {
+  let map = pageInterceptedPayloads.get(page);
+  if (!map) {
+    map = new Map();
+    pageInterceptedPayloads.set(page, map);
+  }
+  return map;
+}
+
+/**
+ * Attaches console/error/network listeners and intercepts FotMob requests/responses
+ * so we can capture dynamic `x-mas` headers and `/api/data/matches` JSON payloads.
+ */
+function attachPageHooks(page) {
   if (wiredPages.has(page)) return;
   wiredPages.add(page);
 
@@ -60,14 +73,14 @@ function attachPageDiagnostics(page) {
 
   page.on('requestfailed', (request) => {
     const url = request.url();
-    // Skip noisy ad/analytics/challenge subresource failures
     if (
       url.includes('doubleclick.net') ||
       url.includes('googlesyndication.com') ||
       url.includes('google-analytics.com') ||
       url.includes('google.com/measurement') ||
       url.includes('challenges.cloudflare.com') ||
-      url.includes('awsapprunner.com')
+      url.includes('awsapprunner.com') ||
+      url.includes('images.fotmob.com')
     ) {
       return;
     }
@@ -75,6 +88,43 @@ function attachPageDiagnostics(page) {
     console.warn(
       `[PW requestfailed] ${request.method()} ${url} -> ${failure?.errorText || 'failed'}`
     );
+  });
+
+  // Capture `x-mas` (case-insensitive) from any FotMob API request made by the page
+  page.on('request', (request) => {
+    const url = request.url();
+    if (!url.includes('fotmob.com/api/')) return;
+
+    const headers = request.headers();
+    const xMas = headers['x-mas'] || headers['X-Mas'] || headers['X-MAS'];
+    if (xMas) {
+      latestCapturedXMas = xMas;
+      console.log('🔑 Captured fresh x-mas header from page request');
+    }
+  });
+
+  // Intercept 200 responses from `/api/data/matches` and cache by `date` param
+  page.on('response', async (response) => {
+    try {
+      const urlStr = response.url();
+      if (!urlStr.includes('/api/data/matches')) return;
+      if (response.status() !== 200) return;
+
+      const parsedUrl = new URL(urlStr);
+      const dateParam = parsedUrl.searchParams.get('date');
+      if (!dateParam) return;
+
+      const json = await response.json().catch(() => null);
+      if (json && typeof json === 'object') {
+        getDateStore(page).set(dateParam, {
+          data: json,
+          capturedAt: Date.now(),
+        });
+        console.log(`📥 Intercepted /api/data/matches response for date=${dateParam}`);
+      }
+    } catch {
+      // Ignore non-JSON or closed-stream responses
+    }
   });
 }
 
@@ -91,13 +141,14 @@ async function getPersistentContext(timezone = 'Africa/Johannesburg') {
         args: [
           '--no-sandbox',
           '--disable-setuid-sandbox',
+          '--disable-dev-shm-usage',
+          '--disable-gpu',
           '--disable-blink-features=AutomationControlled',
         ],
         locale: 'en-GB',
         timezoneId: timezone,
       })
       .then(async (ctx) => {
-        // Seed cookies from FOTMOB_COOKIE if provided in .env
         const cookies = parseCookieHeader(process.env.FOTMOB_COOKIE);
         if (cookies.length > 0) {
           await ctx.addCookies(cookies).catch(() => { });
@@ -154,9 +205,32 @@ function summarizeMatchesPayload(data) {
 }
 
 /**
- * Direct Node fetch fallback using .env headers (FOTMOB_COOKIE / FOTMOB_X_MAS)
- * when headless Turnstile blocks the browser request.
+ * Waits up to `timeoutMs` for an intercepted `/api/data/matches` payload for `dateStr`.
  */
+function waitForInterceptedDate(page, dateStr, timeoutMs = 4000) {
+  const store = getDateStore(page);
+  const existing = store.get(dateStr);
+  if (existing && Date.now() - existing.capturedAt < 60_000) {
+    return Promise.resolve(existing.data);
+  }
+
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const timer = setInterval(() => {
+      const hit = store.get(dateStr);
+      if (hit && Date.now() - hit.capturedAt < 60_000) {
+        clearInterval(timer);
+        resolve(hit.data);
+        return;
+      }
+      if (Date.now() - start >= timeoutMs) {
+        clearInterval(timer);
+        resolve(null);
+      }
+    }, 150);
+  });
+}
+
 async function fetchViaEnvHeaders(params) {
   if (!process.env.FOTMOB_COOKIE && !process.env.FOTMOB_X_MAS) {
     return null;
@@ -200,89 +274,75 @@ export async function fetchFotMobMatches({
   ccode3 = 'ZAF',
   includeNextDayLateNight = true,
 }) {
-  const params = new URLSearchParams({
-    date: String(date),
-    timezone: String(timezone),
-    ccode3: String(ccode3),
-    includeNextDayLateNight: String(Boolean(includeNextDayLateNight)),
-  });
-
-  const apiPath = `/api/data/matches?${params.toString()}`;
+  const dateStr = String(date);
 
   return enqueue(async () => {
-    try {
-      const context = await getPersistentContext(timezone);
-      const page = context.pages()[0] || (await context.newPage());
-      attachPageDiagnostics(page);
+    const context = await getPersistentContext(timezone);
+    const page = context.pages()[0] || (await context.newPage());
+    attachPageHooks(page);
 
-      if (!page.url().startsWith('https://www.fotmob.com')) {
-        await page.goto(FOTMOB_ORIGIN, {
-          waitUntil: 'domcontentloaded',
-          timeout: 30000,
-        });
-        // Brief pause so page scripts & Turnstile can initialize
-        await page.waitForTimeout(2500);
-      }
-
-      const result = await page.evaluate(async (targetPath) => {
-        const res = await fetch(targetPath, {
-          headers: {
-            accept: '*/*',
-            'accept-language': 'en-US,en;q=0.9',
-          },
-        });
-        const text = await res.text();
-        return {
-          status: res.status,
-          statusText: res.statusText,
-          body: text,
-        };
-      }, apiPath);
-
-      if (result.status === 200) {
-        const data = JSON.parse(result.body);
-        return summarizeMatchesPayload(data);
-      }
-
-      const errMsg = `FotMob returned ${result.status} ${result.statusText}: ${result.body.slice(0, 300)}`;
-      if (result.status === 403 || result.body.includes('TURNSTILE_SILENT')) {
-        const fallbackResult = await fetchViaEnvHeaders(params);
-        if (fallbackResult) return fallbackResult;
-      }
-      throw new Error(errMsg);
-    } catch (err) {
-      const fallbackResult = await fetchViaEnvHeaders(params).catch(() => null);
-      if (fallbackResult) return fallbackResult;
-      throw err;
+    const store = getDateStore(page);
+    const cached = store.get(dateStr);
+    if (cached && Date.now() - cached.capturedAt < 60_000) {
+      console.log(`⚡ Returning cached intercepted payload for date=${dateStr}`);
+      return summarizeMatchesPayload(cached.data);
     }
-  });
 
-  /**
- * Blocks ad/analytics/tracking hosts so pages load faster and don't spam
- * ERR_ABORTED / FedCM / ad-traffic logs.
- */
-  async function installNoiseFilter(page) {
-    if (page.__fotmobNoiseFilterInstalled) return;
-    page.__fotmobNoiseFilterInstalled = true;
+    // Remove stale cache entry so we only accept a fresh response
+    store.delete(dateStr);
 
-    const blockedHosts = [
-      'google-analytics.com',
-      'googletagmanager.com',
-      'doubleclick.net',
-      'googlesyndication.com',
-      'adtrafficquality.google',
-      'google.com/measurement',
-      'hotjar.com',
-      'awsapprunner.com',
-    ];
+    // Let FotMob's own frontend navigate to the date and sign the API request
+    const targetUrl = `${FOTMOB_ORIGIN}?date=${encodeURIComponent(dateStr)}`;
+    console.log(`🌐 Navigating to ${targetUrl} ...`);
 
-    await page.route('**/*', (route) => {
-      const url = route.request().url();
-      if (blockedHosts.some((host) => url.includes(host))) {
-        return route.abort();
-      }
-      return route.continue();
+    const responsePromise = waitForInterceptedDate(page, dateStr, 12_000);
+
+    await page.goto(targetUrl, {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
     });
-  }
 
+    // 1. Best case: FotMob's frontend fired /api/data/matches?date=YYYYMMDD with a valid x-mas
+    const intercepted = await responsePromise;
+    if (intercepted) {
+      return summarizeMatchesPayload(intercepted);
+    }
+
+    // 2. Backup: extract matches directly from Next.js SSR data (#__NEXT_DATA__) on the page
+    console.log(`📄 No API response intercepted for ${dateStr}, checking __NEXT_DATA__...`);
+    const nextDataMatches = await page.evaluate(() => {
+      const el = document.getElementById('__NEXT_DATA__');
+      if (!el || !el.textContent) return null;
+      try {
+        const parsed = JSON.parse(el.textContent);
+        const pageProps = parsed?.props?.pageProps;
+        // FotMob typically nests SSR match data inside pageProps.matches or pageProps.fallback
+        if (pageProps?.matches?.leagues) return pageProps.matches;
+        if (pageProps?.leagues) return pageProps;
+
+        const fallback = pageProps?.fallback;
+        if (fallback && typeof fallback === 'object') {
+          for (const key of Object.keys(fallback)) {
+            if (key.includes('/api/data/matches') || key.includes('matches')) {
+              if (Array.isArray(fallback[key]?.leagues)) {
+                return fallback[key];
+              }
+            }
+          }
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    });
+
+    if (nextDataMatches && Array.isArray(nextDataMatches.leagues)) {
+      console.log(`✅ Extracted matches from __NEXT_DATA__ for ${dateStr}`);
+      return summarizeMatchesPayload(nextDataMatches);
+    }
+
+    throw new Error(
+      `Could not intercept /api/data/matches or extract __NEXT_DATA__ for date=${dateStr}`
+    );
+  });
 }
